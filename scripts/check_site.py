@@ -35,6 +35,10 @@ class Page(HTMLParser):
             url = attrs.get("src") or attrs.get("href", "")
             if url.startswith("/") and not url.startswith("//"):
                 self.local_assets.append(urlparse(url).path)
+            elif url.startswith(BASE_URL) and (
+                tag != "link" or set(attrs.get("rel", "").split()) & {"stylesheet", "icon"}
+            ):
+                self.local_assets.append(urlparse(url).path)
         if tag == "article":
             self.article = {"links": [], "pre": False, "text": []}
         elif self.article is not None:
@@ -95,7 +99,10 @@ def validate_site(output):
 
     cards = [
         item for item in home.articles
-        if "/blogposts/cost-optmization-in-the-wild/" in item["links"]
+        if any(link in {
+            "/blogposts/cost-optmization-in-the-wild/",
+            BASE_URL + "blogposts/cost-optmization-in-the-wild/",
+        } for link in item["links"])
     ]
     if len(cards) != 1 or cards[0]["pre"] or len(" ".join(cards[0]["text"])) > 1000:
         raise ValueError("Cost optimization homepage card is missing or too long")

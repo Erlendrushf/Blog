@@ -82,6 +82,35 @@ class ArtifactChecksTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "asset is missing"):
             validate_site(self.output)
 
+    def test_absolute_production_card_link_passes(self):
+        index = self.output / "index.html"
+        index.write_text(
+            index.read_text(encoding="utf-8").replace(
+                'href="/blogposts/cost-optmization-in-the-wild/"',
+                f'href="{BASE_URL}blogposts/cost-optmization-in-the-wild/"',
+            ),
+            encoding="utf-8",
+        )
+        validate_site(self.output)
+
+    def test_absolute_external_card_link_fails(self):
+        index = self.output / "index.html"
+        index.write_text(
+            index.read_text(encoding="utf-8").replace(
+                'href="/blogposts/cost-optmization-in-the-wild/"',
+                'href="https://example.com/blogposts/cost-optmization-in-the-wild/"',
+            ),
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(ValueError, "homepage card"):
+            validate_site(self.output)
+
+    def test_missing_absolute_production_asset_fails(self):
+        with (self.output / "index.html").open("a", encoding="utf-8") as page:
+            page.write(f'<img src="{BASE_URL}missing.png">')
+        with self.assertRaisesRegex(ValueError, "asset is missing"):
+            validate_site(self.output)
+
     def test_incorrect_404_status_fails(self):
         (self.output / "staticwebapp.config.json").write_text(
             json.dumps({"responseOverrides": {"404": {"rewrite": "/404.html", "statusCode": 200}}}),

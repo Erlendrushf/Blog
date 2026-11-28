@@ -1,48 +1,34 @@
 baseURL = 'https://www.errush.org/'
-languageCode = 'en-us'
+locale = 'en-US'
 title = 'Erlend Rushfeldt - Blog'
-theme = 'mainroad'
-publishdir = "docs"
+theme = 'papermod'
+publishDir = 'docs'
 
-[Params.Author] # Used in authorbox
-  name = "Erlend Rushfeldt"
-  bio = "Erlend is a Cloud Advisor at Atea in Norway who has a passion for technology and learning. Join him on his journey exploring the cloud!"
-  avatar = "/img/Erlend-Rushfeldt-BW.jpg"
+[params]
+  author = 'Erlend Rushfeldt'
+  description = 'Practical articles on Azure, cloud operations, automation, and cost optimization.'
+  mainSections = ['post', 'blog', 'news']
+  defaultTheme = 'auto'
+  disableSpecial1stPost = true
+  ShowReadingTime = true
+  DateFormat = '02-01-2006'
+  mathjax = true
+  mathjaxPath = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js'
+  mathjaxConfig = 'TeX-AMS-MML_HTMLorMML'
 
-[Params]
-  description = "Practical articles on Azure, cloud operations, automation, and cost optimization."
-  opengraph = true # Enable OpenGraph if true
-  schema = true # Enable Schema
-  twitter_cards = true # Enable Twitter Cards if true
-  readmore = false # Show "Read more" button in list if true
-  authorbox = false # Show authorbox at bottom of pages if true
-  toc = false # Enable Table of Contents
-  pager = true # Show pager navigation (prev/next links) at the bottom of pages if true
-  post_meta = ["author", "date", "categories", "translations"] # Order of post meta information
-  mainSections = ["post", "blog", "news"] # Specify section pages to show on home page and the "Recent articles" widget
-  dateformat = "02-01-2006" # Change the format of dates
-  mathjax = true # Enable MathJax
-  mathjaxPath = "https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js" # Specify MathJax path
-  mathjaxConfig = "TeX-AMS-MML_HTMLorMML" # Specify MathJax config
-  googleFontsLink = "https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700" # Load Google Fonts
+[params.assets]
+  favicon16x16 = '/apple-touch-icon.png'
+  favicon32x32 = '/apple-touch-icon.png'
 
-[Params.thumbnail]
-  visibility = ["list", "post"] # Control thumbnail visibility
+[params.social]
+  twitter = '@ErlendRushfeldt'
 
-[Params.sidebar]
-  home = "right" # Configure layout for home page
-  list = "left"  # Configure layout for list pages
-  single = false # Configure layout for single pages
-  # Enable widgets in given order
-  widgets = ["recent", "categories", "taglist", "social"]
+[[menu.main]]
+  name = 'Articles'
+  url = '/blogposts/'
+  weight = -20
 
-[Params.widgets]
-  recent_num = 5 # Set the number of articles in the "Recent articles" widget
-  categories_counter = false # Enable counter for each category in "Categories" widget
-  tags_counter = false # Enable counter for each tag in "Tags" widget
-
-[Params.widgets.social]
-  # Enable parts of social widget
-  twitter = "@ErlendRushfeldt"
-  linkedin = "erlend-rushfeldt-b0a92a159"
-  github = "Fr3xzy"
+[[menu.main]]
+  name = 'Topics'
+  url = '/tags/'
+  weight = -10

@@ -2,9 +2,9 @@
 	path = themes/congo
 	url = https://github.com/jpanther/congo.git
 	branch = stable
-[submodule "themes/mainroad"]
-	path = themes/mainroad
-	url = https://github.com/vimux/mainroad
 [submodule "themes/-force"]
 	path = themes/-force
 	url = https://github.com/vimux/mainroad
+[submodule "themes/papermod"]
+	path = themes/papermod
+	url = https://github.com/adityatelange/hugo-PaperMod.git

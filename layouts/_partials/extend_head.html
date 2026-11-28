@@ -1,0 +1,3 @@
+{{- if and .IsPage (eq (.Param "mathjax") true) }}
+<script src="{{ .Param "mathjaxPath" }}?config={{ .Param "mathjaxConfig" }}" async></script>
+{{- end }}
