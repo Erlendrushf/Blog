@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from check_site import BASE_URL, Page, check_urls, validate_site
+from check_site import BASE_URL, Page, check_cache_config, check_urls, validate_site
 
 
 class SiteChecksTest(unittest.TestCase):
@@ -27,6 +27,25 @@ class SiteChecksTest(unittest.TestCase):
         self.assertEqual(page.local_assets, ["/img/example.png"])
         self.assertEqual(page.articles[0]["links"], ["/blogposts/example/"])
         self.assertTrue(page.articles[0]["pre"])
+
+    def test_source_candidates_are_checked(self):
+        page = Page()
+        page.feed('<source srcset="/one.webp 360w, /two.webp 720w">')
+        self.assertEqual(page.local_assets, ["/one.webp", "/two.webp"])
+
+    def test_image_dimensions_must_be_positive_integers(self):
+        page = Page()
+        page.feed('<img src="/image.png" width="1003" height="557">')
+        with self.assertRaisesRegex(ValueError, "Invalid image width"):
+            page.feed('<img src="/image.png" width="ϫ">')
+
+    def test_cache_rules_cannot_override_revalidation(self):
+        headers = {"Cache-Control": "public, max-age=0, must-revalidate"}
+        check_cache_config({"globalHeaders": headers})
+        with self.assertRaisesRegex(ValueError, "routes"):
+            check_cache_config({"globalHeaders": headers, "routes": [{"route": "/*"}]})
+        with self.assertRaisesRegex(ValueError, "cache policy"):
+            check_cache_config({"globalHeaders": {"Cache-Control": "public, max-age=31536000, immutable"}})
 
 
 class ArtifactChecksTest(unittest.TestCase):
@@ -67,8 +86,12 @@ class ArtifactChecksTest(unittest.TestCase):
             f"<guid>{BASE_URL}</guid></item></channel></rss>",
             encoding="utf-8",
         )
+        (self.output / "index.json").write_text(
+            json.dumps([{"permalink": BASE_URL + "blogposts/example/"}]), encoding="utf-8"
+        )
         (self.output / "staticwebapp.config.json").write_text(
-            json.dumps({"responseOverrides": {"404": {"rewrite": "/404.html"}}}),
+            json.dumps({"globalHeaders": {"Cache-Control": "public, max-age=0, must-revalidate"},
+                        "responseOverrides": {"404": {"rewrite": "/404.html"}}}),
             encoding="utf-8",
         )
         (self.output / "404.html").write_text("Page not found", encoding="utf-8")
@@ -113,10 +136,31 @@ class ArtifactChecksTest(unittest.TestCase):
 
     def test_incorrect_404_status_fails(self):
         (self.output / "staticwebapp.config.json").write_text(
-            json.dumps({"responseOverrides": {"404": {"rewrite": "/404.html", "statusCode": 200}}}),
+            json.dumps({"globalHeaders": {"Cache-Control": "public, max-age=0, must-revalidate"},
+                        "responseOverrides": {"404": {"rewrite": "/404.html", "statusCode": 200}}}),
             encoding="utf-8",
         )
         with self.assertRaisesRegex(ValueError, "404 response"):
+            validate_site(self.output)
+
+    def test_missing_article_from_search_fails(self):
+        (self.output / "index.json").write_text(
+            json.dumps([{"permalink": BASE_URL + "other/"}]), encoding="utf-8"
+        )
+        with self.assertRaisesRegex(ValueError, "missing from search"):
+            validate_site(self.output)
+
+    def test_missing_responsive_candidate_fails(self):
+        with (self.output / "index.html").open("a", encoding="utf-8") as page:
+            page.write('<picture><source srcset="/missing.webp 720w"></picture>')
+        with self.assertRaisesRegex(ValueError, "asset is missing"):
+            validate_site(self.output)
+
+    def test_missing_legacy_image_fails(self):
+        image_dir = self.output.parent / "static" / "img"
+        image_dir.mkdir(parents=True)
+        (image_dir / "original.png").write_bytes(b"image")
+        with self.assertRaisesRegex(ValueError, "Legacy image is missing"):
             validate_site(self.output)
 
 

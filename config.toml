@@ -12,7 +12,7 @@ publishDir = 'docs'
   disableSpecial1stPost = true
   ShowReadingTime = true
   DateFormat = '02-01-2006'
-  mathjax = true
+  mathjax = false
   mathjaxPath = 'https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js'
   mathjaxConfig = 'TeX-AMS-MML_HTMLorMML'
 
@@ -32,3 +32,36 @@ publishDir = 'docs'
   name = 'Topics'
   url = '/tags/'
   weight = -10
+
+[[menu.main]]
+  name = 'Search'
+  url = '/search/'
+  weight = 0
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[[module.mounts]]
+  source = 'content'
+  target = 'content'
+[[module.mounts]]
+  source = 'static'
+  target = 'static'
+[[module.mounts]]
+  source = 'layouts'
+  target = 'layouts'
+[[module.mounts]]
+  source = 'data'
+  target = 'data'
+[[module.mounts]]
+  source = 'assets'
+  target = 'assets'
+[[module.mounts]]
+  source = 'i18n'
+  target = 'i18n'
+[[module.mounts]]
+  source = 'archetypes'
+  target = 'archetypes'
+[[module.mounts]]
+  source = 'static/img'
+  target = 'assets/legacy-img'

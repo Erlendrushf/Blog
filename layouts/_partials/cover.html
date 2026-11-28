@@ -3,7 +3,8 @@
 {{- $image := .Params.cover.image | default .Params.thumbnail }}
 {{- if (and $image (not $.isHidden)) }}
 <figure class="entry-cover">
-    {{- $loading := cond $.IsSingle "eager" "lazy" }}
+    {{- $latest := first 1 (where site.RegularPages "Type" "in" site.Params.mainSections) }}
+    {{- $loading := cond (or $.IsSingle (and $latest (eq .RelPermalink (index $latest 0).RelPermalink))) "eager" "lazy" }}
     {{- $addLink := (and site.Params.cover.linkFullImages $.IsSingle) }}
     {{- $prod := (hugo.IsProduction | or (eq site.Params.env "production")) }}
     {{- $alt := (.Params.cover.alt | default .Params.cover.caption | plainify) }}
@@ -13,37 +14,41 @@
     {{- if not $cover }}
         {{- $cover = (resources.ByType "image").GetMatch (printf "*%s*" $image) }}
     {{- end }}
+    {{- if and (not $cover) (strings.HasPrefix (strings.TrimPrefix "/" $image) "img/") }}
+        {{- $cover = resources.Get (printf "legacy-img/%s" (strings.TrimPrefix "img/" (strings.TrimPrefix "/" $image))) }}
+    {{- end }}
     {{- /* We are not using the .Param.cover.relative to decide the location of image */}}
     {{- /* If we have the image in pageBundle or globalResources we can process the image */}}
 
     {{- $sizes := (slice "360" "480" "720" "1080" "1500") }}
-    {{- $processableFormats := (slice "jpg" "jpeg" "png" "tif" "bmp" "gif" "webp") -}}
+    {{- $processableFormats := (slice "jpg" "jpeg" "png" "webp") -}}
 
     {{- $imgdl := $image | absURL }}
-    {{- if $cover -}}
+    {{- if and $cover (not (strings.HasPrefix (strings.TrimPrefix "/" $image) "img/")) }}
         {{- $imgdl = $cover.Permalink }}
-    {{- end -}}
-
+    {{- end }}
     {{- if $addLink }}
         <a href="{{ $imgdl }}" target="_blank" rel="noopener noreferrer">
     {{- end }}
 
     {{- if $cover -}}
         {{/* i.e it is present in page bundle */}}
-        {{- if (and (in $processableFormats $cover.MediaType.SubType) ($responsiveImages) (eq $prod true)) }}
-            <img loading="{{$loading}}"
+        {{- if (and (in $processableFormats $cover.MediaType.SubType) ($responsiveImages) (eq $prod true) (gt $cover.Width 360) (gt (len $cover.Content) 50000)) }}
+            <picture>
+            <source type="image/webp" sizes="(min-width: 768px) 720px, 100vw"
                 srcset='{{- range $size := $sizes -}}
-                            {{- if (ge $cover.Width $size) }}
-                                {{- printf "%s %s" (($cover.Resize (printf "%sx" $size)).Permalink) (printf "%sw," $size) }}
+                            {{- if (gt $cover.Width $size) }}
+                                {{- printf "%s %sw, " (($cover.Resize (printf "%sx webp q90" $size)).RelPermalink) $size }}
                             {{- end }}
                         {{- end }}
-                        {{- printf "%s %dw" ($cover.Permalink) ($cover.Width) }}'
-                src="{{ $cover.Permalink }}"
-                sizes="(min-width: 768px) 720px, 100vw"
+                        {{- printf "%s %dw" (($cover.Resize (printf "%dx webp q90" $cover.Width)).RelPermalink) $cover.Width }}'>
+            <img loading="{{$loading}}"
+                src="{{ $imgdl }}"
                 width="{{ $cover.Width }}" height="{{ $cover.Height }}"
                 alt="{{ $alt }}">
+            </picture>
         {{- else }}{{/* Unprocessable image or responsive images disabled */}}
-            <img loading="{{ $loading }}" src="{{ $imgdl }}" alt="{{ $alt }}">
+            <img loading="{{ $loading }}" src="{{ $imgdl }}"{{ if and (in $processableFormats $cover.MediaType.SubType) (gt $cover.Width 0) (gt $cover.Height 0) }} width="{{ $cover.Width }}" height="{{ $cover.Height }}"{{ end }} alt="{{ $alt }}">
         {{- end }}
     {{- else }}
         {{- /* For absolute urls and external links, no img processing here */}}

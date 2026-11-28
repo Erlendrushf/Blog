@@ -1,0 +1,37 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $src := $u.String -}}
+{{- $image := false -}}
+{{- if and (not $u.IsAbs) (strings.HasPrefix $u.Path "/img/") (not $u.RawQuery) (not $u.Fragment) -}}
+  {{- $image = resources.Get (printf "legacy-img/%s" (strings.TrimPrefix "/img/" $u.Path)) -}}
+{{- else if not $u.IsAbs -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $src = .RelPermalink -}}
+    {{- with $u.RawQuery }}{{- $src = printf "%s?%s" $src . }}{{- end -}}
+    {{- with $u.Fragment }}{{- $src = printf "%s#%s" $src . }}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy") -}}
+{{- $responsive := false -}}
+{{- $processable := and $image (in (slice "png" "jpg" "jpeg" "webp") $image.MediaType.SubType) -}}
+{{- if and $processable (gt $image.Width 360) (hugo.IsProduction) -}}
+  {{- $full := $image.Resize (printf "%dx webp q100" $image.Width) -}}
+  {{- $responsive = lt (len $full.Content) (len $image.Content) -}}
+{{- end -}}
+{{- if and $processable (gt $image.Width 0) (gt $image.Height 0) -}}
+  {{- $attributes = merge $attributes (dict "width" (printf "%d" $image.Width) "height" (printf "%d" $image.Height)) -}}
+{{- end -}}
+{{- if $responsive -}}
+  <picture><source type="image/webp" sizes="(min-width: 768px) 1440px, 200vw" srcset='
+    {{- range $size := slice 360 720 1080 1500 -}}
+      {{- if gt $image.Width $size -}}
+        {{- printf "%s %dw, " (($image.Resize (printf "%dx webp q100" $size)).RelPermalink) $size -}}
+      {{- end -}}
+    {{- end -}}
+    {{- printf "%s %dw" (($image.Resize (printf "%dx webp q100" $image.Width)).RelPermalink) $image.Width -}}'>
+{{- end -}}
+<img
+  {{- range $k, $v := $attributes -}}
+    {{- if $v }}{{- printf " %s=%q" $k (printf "%v" $v) | safeHTMLAttr -}}{{- end -}}
+  {{- end -}}>
+{{- if $responsive -}}</picture>{{- end -}}
