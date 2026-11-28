@@ -1,6 +1,6 @@
 ---
 title: "New App Service Plan v4 SKUs go GA"
-description: ""
+description: "An overview of the generally available App Service Plan v4 SKUs and their capabilities."
 date: "2025-09-25T14:20:10+02:00"
 categories:
   - "Azure"
@@ -18,7 +18,6 @@ comments: false # Enable Disqus comments for specific page
 authorbox: false # Enable authorbox for specific page
 pager: false # Enable pager navigation (prev/next) for specific page
 toc: false # Enable Table of Contents for specific page
-mathjax: true # Enable MathJax for specific page
 sidebar: "right" # Enable sidebar (on the right side) per page
 widgets: # Enable sidebar widgets in given order per page
   - "recent"

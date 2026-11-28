@@ -1,0 +1,3 @@
+/resources/_gen/
+/scripts/__pycache__/
+/scripts/ci/node_modules/

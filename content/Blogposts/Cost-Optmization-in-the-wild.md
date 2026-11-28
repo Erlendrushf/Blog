@@ -1,6 +1,7 @@
 ---
 title: "Cost Optmization in the Wild"
 description: "This is a blogpost where you find all code used in my presentation of Cost optimization in the wild."
+summary: "Code snippets from the Cost Optimization in the Wild presentation, covering Azure Resource Graph and cloud cost optimization."
 date: "2023-06-12T22:27:19+02:00"
 categories:
   - "Azure"
@@ -20,7 +21,6 @@ comments: false # Enable Disqus comments for specific page
 authorbox: false # Enable authorbox for specific page
 pager: false # Enable pager navigation (prev/next) for specific page
 toc: false # Enable Table of Contents for specific page
-mathjax: true # Enable MathJax for specific page
 sidebar: "right" # Enable sidebar (on the right side) per page
 widgets: # Enable sidebar widgets in given order per page
   - "recent"
@@ -31,7 +31,7 @@ widgets: # Enable sidebar widgets in given order per page
 Here is a collection of snippets of code used in the "Cost Optimization in the wild! - Experiences from reducing costs" presentation.
 If you are missing any snippets of code used in a demo, or if you have any other question, feel free to message me on Twitter or LinkedIn.
 
-1. [Orphaned disks](#orphanedDisks)
+1. [Orphaned disks](#orphaneddisks)
 2. [Old Snapshots](#oldsnapshots)
 3. [App Gateways and Load Balancers](#balancers)
 4. [Storage v1](#storagev1)

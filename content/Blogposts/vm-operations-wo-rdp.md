@@ -1,6 +1,6 @@
 ---
 title: "VM operations in Azure without RDP"
-description: ""
+description: "Explore ways to manage Azure virtual machines without connecting over Remote Desktop."
 date: "2022-01-11T10:36:34+01:00"
 categories:
   - "Azure"

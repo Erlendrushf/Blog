@@ -1,0 +1,30 @@
+.post-entry .entry-cover img {
+  max-height: 150px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.post-content pre { overflow-x: auto; }
+.md-content pre code { overflow-x: visible; }
+.md-content pre code span[style*="color:#f92672"] { color: #ff719a !important; }
+.post-tags a { color: var(--primary); }
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+a:focus-visible, button:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; }
+}

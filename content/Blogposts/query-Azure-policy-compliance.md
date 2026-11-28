@@ -1,6 +1,6 @@
 ---
 title: "Query Azure Policy Compliance results using KQL"
-description: ""
+description: "Use KQL to explore Azure Policy compliance results and find more detail about resources."
 date: "2022-05-20T17:48:39+02:00"
 categories:
   - "Azure"
@@ -19,7 +19,6 @@ comments: false # Enable Disqus comments for specific page
 authorbox: false # Enable authorbox for specific page
 pager: false # Enable pager navigation (prev/next) for specific page
 toc: false # Enable Table of Contents for specific page
-mathjax: true # Enable MathJax for specific page
 sidebar: "right" # Enable sidebar (on the right side) per page
 widgets: # Enable sidebar widgets in given order per page
   - "recent"
