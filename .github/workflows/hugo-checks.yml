@@ -22,9 +22,46 @@ jobs:
         with:
           hugo-version: '0.169.0'
           extended: true
-      - name: Test artifact checks
-        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: scripts/ci/package-lock.json
       - name: Build site
+        id: build
         run: hugo --minify --destination "$RUNNER_TEMP/hugo-site"
+      - name: Install browser checks
+        id: dependencies
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_GC: '1'
+        run: |
+          npm ci --prefix scripts/ci
+          cd scripts/ci
+          npx playwright install --with-deps chromium
+      - name: Test artifact checks
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
       - name: Validate site artifact
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: python3 scripts/check_site.py "$RUNNER_TEMP/hugo-site"
+      - name: Check internal links
+        if: ${{ !cancelled() && steps.build.outcome == 'success' }}
+        run: python3 scripts/check_links.py "$RUNNER_TEMP/hugo-site"
+      - name: Test browser checks
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: npm test --prefix scripts/ci
+      - name: Check accessibility
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: node scripts/ci/accessibility.mjs "$RUNNER_TEMP/hugo-site"
+      - name: Generate Lighthouse reports
+        id: lighthouse
+        if: ${{ !cancelled() && steps.build.outcome == 'success' && steps.dependencies.outcome == 'success' }}
+        run: node scripts/ci/lighthouse.mjs "$RUNNER_TEMP/hugo-site" "$RUNNER_TEMP/lighthouse-reports"
+      - name: Upload Lighthouse reports
+        if: ${{ !cancelled() && steps.lighthouse.outcome != 'skipped' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: lighthouse-local-reports
+          path: ${{ runner.temp }}/lighthouse-reports
+          if-no-files-found: error

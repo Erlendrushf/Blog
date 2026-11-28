@@ -31,7 +31,7 @@ widgets: # Enable sidebar widgets in given order per page
 Here is a collection of snippets of code used in the "Cost Optimization in the wild! - Experiences from reducing costs" presentation.
 If you are missing any snippets of code used in a demo, or if you have any other question, feel free to message me on Twitter or LinkedIn.
 
-1. [Orphaned disks](#orphanedDisks)
+1. [Orphaned disks](#orphaneddisks)
 2. [Old Snapshots](#oldsnapshots)
 3. [App Gateways and Load Balancers](#balancers)
 4. [Storage v1](#storagev1)
