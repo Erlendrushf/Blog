@@ -40,6 +40,9 @@ widgets: # Enable sidebar widgets in given order per page
   - [Atea Community Trondheim — DevSecOps & Microsoft Defender for Cloud](https://events.atea.no/public/events/aea2be3cf3/seminars/bfba96d07e) (30 September)
   - [Atea Community Ålesund — DevSecOps & Microsoft Defender for Cloud](https://events.atea.no/public/events/db56bb8f97/seminars/ccf2d8a79e) (23 October)
   - [Atea Community Bergen — DevSecOps & Microsoft Defender for Cloud](https://events.atea.no/public/events/dbb0587752/seminars/ae8fdcc515) (30 October)
+- 2026
+  - Cloud Tech Tallinn (January)
+  - GitHub Dev Days Oslo (October)
 
 ## Speaker listings
 
