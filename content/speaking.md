@@ -51,3 +51,4 @@ widgets: # Enable sidebar widgets in given order per page
 ## Upcoming talks
 
 - [Experts Live Denmark 2027 — “APIOps CLI – The new way of working with API Management”](https://eldk27.expertslive.dk/#/agenda?day=2&lang=en&sessionId=14880000004686026) (10 February 2027, Copenhagen)
+- [European AI & Cloud Summit at ECS 2027](https://ecs.events/en/sessions) (31 May–2 June 2027, Düsseldorf)
