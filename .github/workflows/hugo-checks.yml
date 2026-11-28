@@ -1,0 +1,30 @@
+name: Hugo checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          submodules: true
+      - uses: peaceiris/actions-hugo@d1c81a15d4e6dca7086a17b9c2565cb70fd576bf # v3
+        with:
+          hugo-version: '0.150.0'
+          extended: true
+      - name: Test artifact checks
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Build site
+        run: hugo --minify --destination "$RUNNER_TEMP/hugo-site"
+      - name: Validate site artifact
+        run: python3 scripts/check_site.py "$RUNNER_TEMP/hugo-site"

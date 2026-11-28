@@ -1,6 +1,6 @@
 ---
 title: "Run scripts on VMs after deployment with Bicep"
-description: ""
+description: "Use Run Command and Bicep to run configuration scripts on Azure virtual machines after deployment."
 date: "2022-08-04T12:34:42+02:00"
 categories:
   - "Azure"

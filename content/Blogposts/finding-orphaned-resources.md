@@ -1,6 +1,6 @@
 ---
 title: "Reduce your Azure cost by finding unused resources"
-description: ""
+description: "Find unused Azure resources with KQL to identify opportunities to reduce cloud waste."
 date: "2023-03-15T10:00:00+01:00"
 categories:
   - "Azure"

@@ -1,6 +1,6 @@
 ---
 title: "The SQL Server AllowAllAzureIps setting"
-description: ""
+description: "Investigate the AllowAllAzureIps setting and firewall rules for Azure SQL servers."
 date: "2022-04-27T09:08:39+02:00"
 categories:
   - "Azure"

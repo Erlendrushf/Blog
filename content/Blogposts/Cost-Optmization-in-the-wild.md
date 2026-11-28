@@ -1,6 +1,7 @@
 ---
 title: "Cost Optmization in the Wild"
 description: "This is a blogpost where you find all code used in my presentation of Cost optimization in the wild."
+summary: "Code snippets from the Cost Optimization in the Wild presentation, covering Azure Resource Graph and cloud cost optimization."
 date: "2023-06-12T22:27:19+02:00"
 categories:
   - "Azure"

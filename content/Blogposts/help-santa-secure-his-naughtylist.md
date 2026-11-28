@@ -1,6 +1,6 @@
 ---
 title: "Help Santa Secure His Naughty List"
-description: ""
+description: "Explore how to protect secrets in Bicep deployments with a festive example."
 date: "2022-12-23T00:00:00+01:00"
 categories:
   - "Azure"

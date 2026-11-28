@@ -1,6 +1,6 @@
 ---
 title: "New App Service Plan v4 SKUs go GA"
-description: ""
+description: "An overview of the generally available App Service Plan v4 SKUs and their capabilities."
 date: "2025-09-25T14:20:10+02:00"
 categories:
   - "Azure"

@@ -1,6 +1,6 @@
 ---
 title: "Query Azure Policy Compliance results using KQL"
-description: ""
+description: "Use KQL to explore Azure Policy compliance results and find more detail about resources."
 date: "2022-05-20T17:48:39+02:00"
 categories:
   - "Azure"

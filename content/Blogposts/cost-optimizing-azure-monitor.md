@@ -1,6 +1,6 @@
 ---
 title: "Cost Optimizing Azure Monitor"
-description: ""
+description: "Explore ways to manage Azure Monitor and Log Analytics costs, including workspace design and log ingestion."
 date: "2025-03-03T10:30:21+01:00"
 categories:
   - "Azure"

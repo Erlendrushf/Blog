@@ -1,6 +1,6 @@
 ---
 title: "{{ replace .TranslationBaseName '-' ' ' | title }}"
-description: ""
+description: "" # Add a concise description for search and social previews.
 date: "{{ .Date }}"
 categories:
   - ""

@@ -1,4 +1,4 @@
-baseURL = ''
+baseURL = 'https://www.errush.org/'
 languageCode = 'en-us'
 title = 'Erlend Rushfeldt - Blog'
 theme = 'mainroad'
@@ -10,6 +10,7 @@ publishdir = "docs"
   avatar = "/img/Erlend-Rushfeldt-BW.jpg"
 
 [Params]
+  description = "Practical articles on Azure, cloud operations, automation, and cost optimization."
   opengraph = true # Enable OpenGraph if true
   schema = true # Enable Schema
   twitter_cards = true # Enable Twitter Cards if true

@@ -1,6 +1,6 @@
 ---
 title: "Introduction to Automanage"
-description: ""
+description: "An introduction to Azure Automanage and configuring best practices for virtual machines."
 date: "2022-04-22T09:53:13+02:00"
 categories:
   - "Azure"
