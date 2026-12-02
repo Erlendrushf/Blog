@@ -1,3 +1,6 @@
 {{- if and .IsPage (eq (.Param "mathjax") true) }}
 <script src="{{ .Param "mathjaxPath" }}?config={{ .Param "mathjaxConfig" }}" async></script>
 {{- end }}
+{{- if and hugo.IsProduction site.Params.applicationInsightsConnectionString }}
+<script defer src="{{ "js/analytics.js" | relURL }}" data-connection-string="{{ site.Params.applicationInsightsConnectionString }}"></script>
+{{- end }}

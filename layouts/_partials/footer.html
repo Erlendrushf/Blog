@@ -26,7 +26,19 @@
         <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
         <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
     </span>
+    {{- if and hugo.IsProduction site.Params.applicationInsightsConnectionString }}
+    <span> · <button type="button" id="analytics-settings" hidden>Analytics settings</button></span>
+    {{- end }}
 </footer>
+{{- end }}
+
+{{- if and hugo.IsProduction site.Params.applicationInsightsConnectionString }}
+<section id="analytics-consent" class="analytics-consent" aria-label="Analytics preference" hidden>
+    <p>May this site collect page views using Azure Application Insights? You can change your choice at any time. <a href="{{ "privacy/" | relURL }}">Privacy information</a></p>
+    <button type="button" id="analytics-accept">Allow analytics</button>
+    <button type="button" id="analytics-reject">Do not allow analytics</button>
+    <p id="analytics-message" role="status"></p>
+</section>
 {{- end }}
 
 {{- if (not site.Params.disableScrollToTop) }}
