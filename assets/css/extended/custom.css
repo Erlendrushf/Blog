@@ -25,6 +25,30 @@ a:focus-visible, button:focus-visible {
   outline-offset: 3px;
 }
 
+.analytics-consent:not([hidden]) {
+  position: fixed;
+  z-index: 20;
+  inset: auto 1rem 1rem;
+  max-width: 40rem;
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+  margin: auto;
+  padding: 1rem;
+  border: 1px solid var(--secondary);
+  border-radius: 0.5rem;
+  background: var(--theme);
+  color: var(--primary);
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2);
+}
+.analytics-consent button {
+  margin: 0.75rem 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--primary);
+  border-radius: 0.25rem;
+}
+.analytics-consent a { text-decoration: underline; }
+#analytics-settings { text-decoration: underline; }
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { scroll-behavior: auto !important; }
 }
