@@ -1,274 +1,335 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>IaC - Erlend Rushfeldt - Blog</title>
-	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="">
-		<meta property="og:url" content="/tags/iac/">
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>IAC | Erlend Rushfeldt - Blog</title>
+<meta name="keywords" content="">
+<meta name="description" content="Practical articles on Azure, cloud operations, automation, and cost optimization.">
+<meta name="author" content="Erlend Rushfeldt">
+<link rel="canonical" href="https://www.errush.org/tags/iac/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a1128323f6c408230533da3493f34d5f005d1034de5611771d0b0dfca3c76e20.css" integrity="sha256-oRKDI/bECCMFM9o0k/NNXwBdEDTeVhF3HQsN/KPHbiA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.errush.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://www.errush.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://www.errush.org/tags/iac/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://www.errush.org/tags/iac/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<meta property="og:url" content="https://www.errush.org/tags/iac/">
   <meta property="og:site_name" content="Erlend Rushfeldt - Blog">
-  <meta property="og:title" content="IaC">
-  <meta property="og:locale" content="en_us">
+  <meta property="og:title" content="IAC">
+  <meta property="og:description" content="Practical articles on Azure, cloud operations, automation, and cost optimization.">
+  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
 
-		
-  <meta itemprop="name" content="IaC">
-  <meta itemprop="datePublished" content="2022-12-23T00:00:00+01:00">
-  <meta itemprop="dateModified" content="2022-12-23T00:00:00+01:00">
-		
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="IaC">
+  <meta name="twitter:title" content="IAC">
+  <meta name="twitter:description" content="Practical articles on Azure, cloud operations, automation, and cost optimization.">
+      <meta name="twitter:site" content="@ErlendRushfeldt">
 
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="dns-prefetch" href="//fonts.googleapis.com">
-	<link rel="dns-prefetch" href="//fonts.gstatic.com">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700">
-
-	<link rel="stylesheet" href="/css/style.css">
-	
-	<link rel="alternate" type="application/rss+xml" href="/tags/iac/index.xml" title="Erlend Rushfeldt - Blog">
-
-	<link rel="shortcut icon" href="/favicon.ico">
-		
-		
 </head>
-<body class="body">
-	<div class="container container--outer">
-		<header class="header">
-	<div class="container header__container">
-		
-	<div class="logo">
-		<a class="logo__link" href="/" title="Erlend Rushfeldt - Blog" rel="home">
-			<div class="logo__item logo__text">
-					<div class="logo__title">Erlend Rushfeldt - Blog</div>
-					
-				</div>
-		</a>
-	</div>
-		
-<nav class="menu">
-	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
-		<span class="menu__btn-title" tabindex="-1">Menu</span>
-	</button>
-	<ul class="menu__list">
-		<li class="menu__item">
-			<a class="menu__link" href="/about/">
-				
-				<span class="menu__text">About me</span>
-				
-			</a>
-		</li>
-		<li class="menu__item">
-			<a class="menu__link" href="/speaking/">
-				
-				<span class="menu__text">Public Speaking</span>
-				
-			</a>
-		</li>
-	</ul>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav" aria-label="Main navigation">
+        <div class="logo">
+            <a href="https://www.errush.org/" accesskey="h" title="Erlend Rushfeldt - Blog (Alt + H)">Erlend Rushfeldt - Blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.errush.org/blogposts/" title="Articles">
+                    <span>Articles</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/tags/" title="Topics">
+                    <span>Topics</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/about/" title="About me">
+                    <span>About me</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/speaking/" title="Public Speaking">
+                    <span>Public Speaking</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header">
+  <h1>
+    IAC
+  </h1>
+</header>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <picture>
+            <source type="image/webp" sizes="(min-width: 768px) 720px, 100vw"
+                srcset='/legacy-img/festive-thumbnail_hu_3907778377b3f9c0.webp 360w, /legacy-img/festive-thumbnail_hu_46d1b65b0602eb4e.webp 480w, /legacy-img/festive-thumbnail_hu_3ca2c45ddf1531a3.webp 720w, /legacy-img/festive-thumbnail_hu_2cc6ec9834c9475.webp 1080w, /legacy-img/festive-thumbnail_hu_ea86ce3179416eb8.webp 1500w, /legacy-img/festive-thumbnail_hu_a1467947fdd46a11.webp 1920w'>
+            <img loading="lazy"
+                src="https://www.errush.org/img/festive-thumbnail.png"
+                width="1920" height="1080"
+                alt="">
+            </picture>
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Help Santa Secure His Naughty List
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Even on the North Pole they must adopt new technologies, and Santa has started using Bicep to deploy his list of this year’s presents. Last year, Santa got a huge fine from the North pole Data Protection Authority after he committed the full naughty list into source control in a public repository. This year, Santa needs help with securing his secrets in Bicep templates during deployments!
+Before I start the blogpost, I want to give a shoutout to the organizers of the Festive Tech Calendar for the amazing work they do! This year’s Festive Tech Calendar are raising money for the charity Missing people. A charity that helps find and reconnect missing persons with their loved ones. If you want to help in the fundraising, you can go to this website and donate. Thank you!
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2022-12-23T00:00:00+01:00'>23-12-2022</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Help Santa Secure His Naughty List" href="https://www.errush.org/blogposts/help-santa-secure-his-naughtylist/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <picture>
+            <source type="image/webp" sizes="(min-width: 768px) 720px, 100vw"
+                srcset='/legacy-img/runcommand-thumbnail_hu_bcb41360cca1366.webp 360w, /legacy-img/runcommand-thumbnail_hu_92fc2d0ec3bd6d8c.webp 480w, /legacy-img/runcommand-thumbnail_hu_bdba16d90dfb6dd0.webp 720w, /legacy-img/runcommand-thumbnail_hu_62c4de8a87c8cd97.webp 1080w, /legacy-img/runcommand-thumbnail_hu_b7e7dad7cf760d0b.webp 1500w, /legacy-img/runcommand-thumbnail_hu_56865326ca920f68.webp 3000w'>
+            <img loading="lazy"
+                src="https://www.errush.org/img/runcommand-thumbnail.PNG"
+                width="3000" height="845"
+                alt="">
+            </picture>
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Run scripts on VMs after deployment with Bicep
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Bicep is an IaC-language which is created by Microsoft for Azure. Therefore, it does not have capabilities to do configuration management of Virtual machines directly. There are however ways to do some level of desired state configuration (DSC) on OS-level of Virtual machines using another Azure service. This service is Run Commands! Note that there is other services like Azure Automation and Azure Automanage that do DSC, but this blogpost is about Run Commands.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2022-08-04T12:34:42+02:00'>04-08-2022</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Run scripts on VMs after deployment with Bicep" href="https://www.errush.org/blogposts/deploymentscripts-in-bicep/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <img loading="lazy" src="https://www.errush.org/img/sql-server-fw-setting.png" width="891" height="297" alt="">
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">The SQL Server AllowAllAzureIps setting
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>This is going to be a longer one. You have been warned! This adventure started last week when I attended the Azure User Group Norway with a session on Azure SQL networking secrets by Dennes Torres.
+Dennes showed a setting in the firewall rules on Azure SQL server that said, “Allow Azure services and resources to access this server”. Now you might think “Yeah, I need that for my App Service to access the database”, but in reality, this setting will allow ALL Azure IPs to access the SQL server! Both me and the other attendees at the session was in shock and thought “How do I prevent this from being turned on?”. This got me diving down the rabbit hole of firewall rules on Azure SQL server and how this setting worked.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2022-04-27T09:08:39+02:00'>27-04-2022</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to The SQL Server AllowAllAzureIps setting" href="https://www.errush.org/blogposts/azure-sql-allowallazureip/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <img loading="lazy" src="https://www.errush.org/img/AAD-connect.PNG" width="1003" height="557" alt="">
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Deploy Azure Firewall ruleset for Azure AD with Bicep
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Anyone who have used the portal to add rules to Azure Firewall will know how tedious and annoying it can get. With small fields to write both destination and source, it does get old very quick. And something that I found myself doing for several customers was setting the rules required for Azure AD Connect. I quickly got tired of doing it manually, so I created a Bicep template to deploy it much easier and faster.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2022-03-23T13:57:21+01:00'>23-03-2022</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Deploy Azure Firewall ruleset for Azure AD with Bicep" href="https://www.errush.org/blogposts/azurefw-aadconnectruleset-bicep/"></a>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.errush.org/">Erlend Rushfeldt - Blog</a></span> · 
+
+    
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<nav aria-label="Page actions">
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
 </nav>
 
-	</div>
-</header>
-		<div class="wrapper flex">
-			<div class="primary">
-			
-<main class="main list" role="main">
-	<header class="main__header">
-		<h1 class="main__title">IaC</h1>
-	</header><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/help-santa-secure-his-naughtylist/">
-		<img class="thumbnail__image" src="/img/festive-thumbnail.png" alt="Help Santa Secure His Naughty List">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/help-santa-secure-his-naughtylist/" rel="bookmark">
-			Help Santa Secure His Naughty List
-			</a>
-		</h2>
-		<p class="list__lead post__lead">This year I am a part of the Festive Tech Calendar and this blogpost is about securing secrets in Bicep deployments, with a festive twist.</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2022-12-23T00:00:00&#43;01:00">23-12-2022</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>Even on the North Pole they must adopt new technologies, and Santa has started using Bicep to deploy his list of this year&rsquo;s presents. Last year, Santa got a huge fine from the North pole Data Protection Authority after he committed the full naughty list into source control in a public repository. This year, Santa needs help with securing his secrets in Bicep templates during deployments!</p>
-<p>Before I start the blogpost, I want to give a shoutout to the organizers of the Festive Tech Calendar for the amazing work they do! This year&rsquo;s Festive Tech Calendar are raising money for the charity <a href="https://www.missingpeople.org.uk/">Missing people</a>. A charity that helps find and reconnect missing persons with their loved ones. If you want to help in the fundraising, you can go to this <a href="https://www.justgiving.com/fundraising/festivetechcalendar2022">website</a> and donate. Thank you!</p>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/deploymentscripts-in-bicep/">
-		<img class="thumbnail__image" src="/img/runcommand-thumbnail.PNG" alt="Run scripts on VMs after deployment with Bicep">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/deploymentscripts-in-bicep/" rel="bookmark">
-			Run scripts on VMs after deployment with Bicep
-			</a>
-		</h2>
-		<p class="list__lead post__lead">Do configuration management on your VMs in Azure with post-deployment scripts using Run Commands and Bicep.</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2022-08-04T12:34:42&#43;02:00">04-08-2022</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>Bicep is an IaC-language which is created by Microsoft for Azure. Therefore, it does not have capabilities to do configuration management of Virtual machines directly. There are however ways to do some level of desired state configuration (DSC) on OS-level of Virtual machines using another Azure service. This service is Run Commands! <strong>Note</strong> that there is other services like <a href="https://docs.microsoft.com/nb-no/azure/automation/automation-dsc-overview">Azure Automation</a> and <a href="https://docs.microsoft.com/nb-no/azure/automanage/automanage-virtual-machines#participating-services">Azure Automanage</a> that do DSC, but this blogpost is about Run Commands.</p>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/azure-sql-allowallazureip/">
-		<img class="thumbnail__image" src="/img/sql-server-fw-setting.png" alt="The SQL Server AllowAllAzureIps setting">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/azure-sql-allowallazureip/" rel="bookmark">
-			The SQL Server AllowAllAzureIps setting
-			</a>
-		</h2>
-		<p class="list__lead post__lead">The story about a deep dive into Azure SQL firewall rules and the setting AllowAllAzureIps</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2022-04-27T09:08:39&#43;02:00">27-04-2022</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>This is going to be a longer one. You have been warned!
-This adventure started last week when I attended the Azure User Group Norway with a session on Azure SQL networking secrets by <a href="https://twitter.com/Dennes">Dennes Torres</a>.</p>
-<p>Dennes showed a setting in the firewall rules on Azure SQL server that said, &ldquo;Allow Azure services and resources to access this server&rdquo;. Now you might think &ldquo;Yeah, I need that for my App Service to access the database&rdquo;, but in reality, this setting will allow <strong>ALL</strong> Azure IPs to access the SQL server! Both me and the other attendees at the session was in shock and thought &ldquo;How do I prevent this from being turned on?&rdquo;. This got me diving down the rabbit hole of firewall rules on Azure SQL server and how this setting worked.</p>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/azurefw-aadconnectruleset-bicep/">
-		<img class="thumbnail__image" src="/img/AAD-connect.PNG" alt="Deploy Azure Firewall ruleset for Azure AD with Bicep">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/azurefw-aadconnectruleset-bicep/" rel="bookmark">
-			Deploy Azure Firewall ruleset for Azure AD with Bicep
-			</a>
-		</h2>
-		<p class="list__lead post__lead">Get the required firewallrules in Azure firewall for Azure AD connect using a Bicep template.</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2022-03-23T13:57:21&#43;01:00">23-03-2022</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>Anyone who have used the portal to add rules to Azure Firewall will know how tedious and annoying it can get. With small fields to write both destination and source, it does get old very quick. And something that I found myself doing for several customers was setting the rules required for Azure AD Connect. I quickly got tired of doing it manually, so I created a Bicep template to deploy it much easier and faster.</p>
-	</div>
-</article>
-</main>
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
 
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
 
-			</div>
-			
-<aside class="sidebar sidebar--left">
-<div class="widget-recent widget">
-	<h4 class="widget__title">Recent Posts</h4>
-	<div class="widget__content">
-		<ul class="widget__list">
-			<li class="widget__item"><a class="widget__link" href="/blogposts/new-asp-v4-ga/">New App Service Plan v4 SKUs go GA</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/cost-optimizing-azure-monitor/">Cost Optimizing Azure Monitor</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/log-analytics-agent-deprecation/">Log Analytics Agent deprecation - Prepare for the end</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/santas-magic-cost-management-automation/">Santa´s Magic Cost Management Automation</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/azurebacktoschool23/">Automate common cost optimizations</a></li>
-		</ul>
-	</div>
-</div>
-<div class="widget-categories widget">
-	<h4 class="widget__title">Categories</h4>
-	<div class="widget__content">
-		<ul class="widget__list">
-			<li class="widget__item">
-				<a class="widget__link" href="/categories/azure/">Azure</a></li>
-		</ul>
-	</div>
-</div>
-<div class="widget-taglist widget">
-	<h4 class="widget__title">Tags</h4>
-	<div class="widget__content">
-		<a class="widget-taglist__link widget__link btn" href="/tags/app-services/" title="App Services">App Services</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/automation/" title="Automation">Automation</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-ad-connect/" title="Azure AD Connect">Azure AD Connect</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-automation/" title="Azure Automation">Azure Automation</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-compute/" title="Azure Compute">Azure Compute</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-firewall/" title="Azure Firewall">Azure Firewall</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-monitor/" title="Azure Monitor">Azure Monitor</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-operations/" title="Azure Operations">Azure Operations</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-paas/" title="Azure PaaS">Azure PaaS</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-policy/" title="Azure Policy">Azure Policy</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-resource-graph/" title="Azure Resource Graph">Azure Resource Graph</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-spring-clean/" title="Azure Spring Clean">Azure Spring Clean</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-sql/" title="Azure SQL">Azure SQL</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-vm/" title="Azure VM">Azure VM</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/bicep/" title="Bicep">Bicep</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/compute/" title="Compute">Compute</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/cost-management/" title="Cost Management">Cost Management</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/cost-optimization/" title="Cost Optimization">Cost Optimization</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/festive-tech-calendar/" title="Festive Tech Calendar">Festive Tech Calendar</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/governance/" title="Governance">Governance</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/iac/" title="IaC">IaC</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/kql/" title="KQL">KQL</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/news/" title="News">News</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/operations/" title="Operations">Operations</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/powershell/" title="PowerShell">PowerShell</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/public-speaking/" title="Public Speaking">Public Speaking</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/security/" title="Security">Security</a>
-	</div>
-</div>
-<div class="widget-social widget">
-	<h4 class="widget-social__title widget__title">Social</h4>
-	<div class="widget-social__content widget__content">
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="Twitter" rel="noopener noreferrer" href="https://twitter.com/@ErlendRushfeldt" target="_blank">
-				<svg class="widget-social__link-icon icon icon-twitter" width="24" height="24" viewBox="0 0 384 312"><path d="m384 36.9c-14.1 6.3-29.3 10.5-45.2 12.4 16.3-9.7 28.8-25.2 34.6-43.6-15.2 9-32.1 15.6-50 19.1-14.4-15.2-34.9-24.8-57.5-24.8-43.5 0-78.8 35.3-78.8 78.8 0 6.2.7 12.2 2 17.9-65.5-3.3-123.5-34.6-162.4-82.3-6.7 11.6-10.6 25.2-10.6 39.6 0 27.3 13.9 51.4 35 65.6-12.9-.4-25.1-4-35.7-9.9v1c0 38.2 27.2 70 63.2 77.2-6.6 1.8-13.6 2.8-20.8 2.8-5.1 0-10-.5-14.8-1.4 10 31.3 39.1 54.1 73.6 54.7-27 21.1-60.9 33.7-97.8 33.7-6.4 0-12.6-.4-18.8-1.1 34.9 22.4 76.3 35.4 120.8 35.4 144.9 0 224.1-120 224.1-224.1 0-3.4-.1-6.8-.2-10.2 15.4-11.1 28.7-25 39.3-40.8z"/></svg>
-				<span>Twitter</span>
-			</a>
-		</div>
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="LinkedIn" rel="noopener noreferrer" href="https://linkedin.com/in/erlend-rushfeldt-b0a92a159" target="_blank">
-				<svg class="widget-social__link-icon icon icon-linkedin" width="24" height="24" viewBox="0 0 352 352"><path d="M0,40v272c0,21.9,18.1,40,40,40h272c21.9,0,40-18.1,40-40V40c0-21.9-18.1-40-40-40H40C18.1,0,0,18.1,0,40z M312,32 c4.6,0,8,3.4,8,8v272c0,4.6-3.4,8-8,8H40c-4.6,0-8-3.4-8-8V40c0-4.6,3.4-8,8-8H312z M59.5,87c0,15.2,12.3,27.5,27.5,27.5 c15.2,0,27.5-12.3,27.5-27.5c0-15.2-12.3-27.5-27.5-27.5C71.8,59.5,59.5,71.8,59.5,87z M187,157h-1v-21h-45v152h47v-75 c0-19.8,3.9-39,28.5-39c24.2,0,24.5,22.4,24.5,40v74h47v-83.5c0-40.9-8.7-72-56.5-72C208.5,132.5,193.3,145.1,187,157z M64,288h47.5 V136H64V288z"/></svg>
-				<span>LinkedIn</span>
-			</a>
-		</div>
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="GitHub" rel="noopener noreferrer" href="https://github.com/Fr3xzy" target="_blank">
-				<svg class="widget-social__link-icon icon icon-github" width="24" height="24" viewBox="0 0 384 374"><path d="m192 0c-106.1 0-192 85.8-192 191.7 0 84.7 55 156.6 131.3 181.9 9.6 1.8 13.1-4.2 13.1-9.2 0-4.6-.2-16.6-.3-32.6-53.4 11.6-64.7-25.7-64.7-25.7-8.7-22.1-21.3-28-21.3-28-17.4-11.9 1.3-11.6 1.3-11.6 19.3 1.4 29.4 19.8 29.4 19.8 17.1 29.3 44.9 20.8 55.9 15.9 1.7-12.4 6.7-20.8 12.2-25.6-42.6-4.8-87.5-21.3-87.5-94.8 0-20.9 7.5-38 19.8-51.4-2-4.9-8.6-24.3 1.9-50.7 0 0 16.1-5.2 52.8 19.7 15.3-4.2 31.7-6.4 48.1-6.5 16.3.1 32.7 2.2 48.1 6.5 36.7-24.8 52.8-19.7 52.8-19.7 10.5 26.4 3.9 45.9 1.9 50.7 12.3 13.4 19.7 30.5 19.7 51.4 0 73.7-44.9 89.9-87.7 94.6 6.9 5.9 13 17.6 13 35.5 0 25.6-.2 46.3-.2 52.6 0 5.1 3.5 11.1 13.2 9.2 76.2-25.5 131.2-97.3 131.2-182 0-105.9-86-191.7-192-191.7z"/></svg>
-				<span>GitHub</span>
-			</a>
-		</div>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
 
-		
-	</div>
-</div>
-</aside>
-		</div>
-		<footer class="footer">
-	<div class="container footer__container flex">
-		
-		<div class="footer__copyright">
-			&copy; 2025 Erlend Rushfeldt - Blog.
-			<span class="footer__copyright-credits">Generated with <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> and <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a> theme.</span>
-		</div>
-	</div>
-</footer>
-	</div>
-<script async defer src="/js/menu.js"></script>
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
 </body>
+
 </html>

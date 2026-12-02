@@ -1,26 +1,26 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Azure Operations on Erlend Rushfeldt - Blog</title>
-    <link>/tags/azure-operations/</link>
+    <link>https://www.errush.org/tags/azure-operations/</link>
     <description>Recent content in Azure Operations on Erlend Rushfeldt - Blog</description>
     <generator>Hugo</generator>
-    <language>en-us</language>
+    <language>en-US</language>
     <lastBuildDate>Sun, 27 Feb 2022 13:13:44 +0100</lastBuildDate>
-    <atom:link href="/tags/azure-operations/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://www.errush.org/tags/azure-operations/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Update management with Azure Automation</title>
-      <link>/blogposts/update-management-with-azureautomation/</link>
+      <link>https://www.errush.org/blogposts/update-management-with-azureautomation/</link>
       <pubDate>Sun, 27 Feb 2022 13:13:44 +0100</pubDate>
-      <guid>/blogposts/update-management-with-azureautomation/</guid>
-      <description>&lt;p&gt;With information security coming into the spotlight of mainstream media after more and more big companies experience millions of dollars in revenue loss due to security breaches and ransomware. Security is becoming, if not already; the field of IT with the most attention at it. Both companies and individuals are tearing apart operating systems and applications alike trying to find and even exploit the vulnerabilities they find. All this have made it even more critical for IT departments to be fast and thorough with patching systems because they are always catching up to the vulnerabilities.&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/update-management-with-azureautomation/</guid>
+      <description>How to keep your Azure VMs up to date with centralized management in Azure</description>
     </item>
     <item>
       <title>Use Run Command to run scripts on your VM</title>
-      <link>/blogposts/run-command/</link>
+      <link>https://www.errush.org/blogposts/run-command/</link>
       <pubDate>Wed, 02 Feb 2022 20:25:52 +0100</pubDate>
-      <guid>/blogposts/run-command/</guid>
-      <description>&lt;p&gt;I started my previous blog by introducing Azure Run Command as a feature to run Powershell and Bash scripts on VMs straight from the Azure Portal. In this blog I&amp;rsquo;m gonna dive deeper into the feature and show a real life example of how to use it.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-two-versions-of-run-command&#34;&gt;The two versions of Run Command&lt;/h2&gt;&#xA;&lt;p&gt;Something I didn&amp;rsquo;t mention in my last blog is that there are actually two different versions of Run Command. They are action Run Command and Managed Run Command. Action Run Command is the most known version. This is also the feature that you have in the menu for VMs in Azure:&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/run-command/</guid>
+      <description>A deeper dive into the Run Command feature and showing examples on how to utilize it in automation</description>
     </item>
   </channel>
 </rss>

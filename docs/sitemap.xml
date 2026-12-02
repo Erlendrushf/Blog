@@ -2,152 +2,169 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>/tags/app-services/</loc>
+    <loc>https://www.errush.org/</loc>
+    <lastmod>2026-12-02T08:30:37+01:00</lastmod>
+  </url><url>
+    <loc>https://www.errush.org/blogposts/</loc>
+    <lastmod>2026-12-02T08:30:37+01:00</lastmod>
+  </url><url>
+    <loc>https://www.errush.org/categories/</loc>
+    <lastmod>2026-12-02T08:30:37+01:00</lastmod>
+  </url><url>
+    <loc>https://www.errush.org/blogposts/how-my-portfolio-site-works/</loc>
+    <lastmod>2026-12-02T08:30:37+01:00</lastmod>
+  </url><url>
+    <loc>https://www.errush.org/tags/github-pages/</loc>
+    <lastmod>2026-12-02T08:30:37+01:00</lastmod>
+  </url><url>
+    <loc>https://www.errush.org/tags/portfolio/</loc>
+    <lastmod>2026-12-02T08:30:37+01:00</lastmod>
+  </url><url>
+    <loc>https://www.errush.org/categories/projects/</loc>
+    <lastmod>2026-12-02T08:30:37+01:00</lastmod>
+  </url><url>
+    <loc>https://www.errush.org/tags/react/</loc>
+    <lastmod>2026-12-02T08:30:37+01:00</lastmod>
+  </url><url>
+    <loc>https://www.errush.org/tags/</loc>
+    <lastmod>2026-12-02T08:30:37+01:00</lastmod>
+  </url><url>
+    <loc>https://www.errush.org/tags/app-services/</loc>
     <lastmod>2025-09-25T14:20:10+02:00</lastmod>
   </url><url>
-    <loc>/categories/azure/</loc>
+    <loc>https://www.errush.org/categories/azure/</loc>
     <lastmod>2025-09-25T14:20:10+02:00</lastmod>
   </url><url>
-    <loc>/blogposts/</loc>
+    <loc>https://www.errush.org/tags/cost-optimization/</loc>
     <lastmod>2025-09-25T14:20:10+02:00</lastmod>
   </url><url>
-    <loc>/categories/</loc>
+    <loc>https://www.errush.org/blogposts/new-asp-v4-ga/</loc>
     <lastmod>2025-09-25T14:20:10+02:00</lastmod>
   </url><url>
-    <loc>/tags/cost-optimization/</loc>
+    <loc>https://www.errush.org/tags/news/</loc>
     <lastmod>2025-09-25T14:20:10+02:00</lastmod>
   </url><url>
-    <loc>/</loc>
-    <lastmod>2025-09-25T14:20:10+02:00</lastmod>
-  </url><url>
-    <loc>/blogposts/new-asp-v4-ga/</loc>
-    <lastmod>2025-09-25T14:20:10+02:00</lastmod>
-  </url><url>
-    <loc>/tags/news/</loc>
-    <lastmod>2025-09-25T14:20:10+02:00</lastmod>
-  </url><url>
-    <loc>/tags/</loc>
-    <lastmod>2025-09-25T14:20:10+02:00</lastmod>
-  </url><url>
-    <loc>/tags/azure-monitor/</loc>
+    <loc>https://www.errush.org/tags/azure-monitor/</loc>
     <lastmod>2025-03-03T10:30:21+01:00</lastmod>
   </url><url>
-    <loc>/tags/azure-spring-clean/</loc>
+    <loc>https://www.errush.org/tags/azure-spring-clean/</loc>
     <lastmod>2025-03-03T10:30:21+01:00</lastmod>
   </url><url>
-    <loc>/blogposts/cost-optimizing-azure-monitor/</loc>
+    <loc>https://www.errush.org/blogposts/cost-optimizing-azure-monitor/</loc>
     <lastmod>2025-03-03T10:30:21+01:00</lastmod>
   </url><url>
-    <loc>/tags/governance/</loc>
+    <loc>https://www.errush.org/tags/governance/</loc>
     <lastmod>2025-03-03T10:30:21+01:00</lastmod>
   </url><url>
-    <loc>/tags/kql/</loc>
+    <loc>https://www.errush.org/tags/kql/</loc>
     <lastmod>2025-03-03T10:30:21+01:00</lastmod>
   </url><url>
-    <loc>/tags/azure-automation/</loc>
+    <loc>https://www.errush.org/tags/azure-automation/</loc>
     <lastmod>2024-03-06T18:27:58+01:00</lastmod>
   </url><url>
-    <loc>/tags/azure-compute/</loc>
+    <loc>https://www.errush.org/tags/azure-compute/</loc>
     <lastmod>2024-03-06T18:27:58+01:00</lastmod>
   </url><url>
-    <loc>/blogposts/log-analytics-agent-deprecation/</loc>
+    <loc>https://www.errush.org/blogposts/log-analytics-agent-deprecation/</loc>
     <lastmod>2024-03-06T18:27:58+01:00</lastmod>
   </url><url>
-    <loc>/tags/automation/</loc>
+    <loc>https://www.errush.org/tags/automation/</loc>
     <lastmod>2023-12-05T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>/tags/cost-management/</loc>
+    <loc>https://www.errush.org/tags/cost-management/</loc>
     <lastmod>2023-12-05T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>/tags/festive-tech-calendar/</loc>
+    <loc>https://www.errush.org/tags/festive-tech-calendar/</loc>
     <lastmod>2023-12-05T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>/blogposts/santas-magic-cost-management-automation/</loc>
+    <loc>https://www.errush.org/blogposts/santas-magic-cost-management-automation/</loc>
     <lastmod>2023-12-05T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>/blogposts/azurebacktoschool23/</loc>
+    <loc>https://www.errush.org/blogposts/azurebacktoschool23/</loc>
     <lastmod>2023-09-02T10:49:59+02:00</lastmod>
   </url><url>
-    <loc>/tags/powershell/</loc>
+    <loc>https://www.errush.org/tags/powershell/</loc>
     <lastmod>2023-09-02T10:49:59+02:00</lastmod>
   </url><url>
-    <loc>/tags/azure-policy/</loc>
+    <loc>https://www.errush.org/tags/azure-policy/</loc>
     <lastmod>2023-06-12T22:27:19+02:00</lastmod>
   </url><url>
-    <loc>/blogposts/cost-optmization-in-the-wild/</loc>
+    <loc>https://www.errush.org/blogposts/cost-optmization-in-the-wild/</loc>
     <lastmod>2023-06-12T22:27:19+02:00</lastmod>
   </url><url>
-    <loc>/tags/public-speaking/</loc>
+    <loc>https://www.errush.org/tags/public-speaking/</loc>
     <lastmod>2023-06-12T22:27:19+02:00</lastmod>
   </url><url>
-    <loc>/tags/azure-resource-graph/</loc>
+    <loc>https://www.errush.org/tags/azure-resource-graph/</loc>
     <lastmod>2023-03-15T10:00:00+01:00</lastmod>
   </url><url>
-    <loc>/blogposts/finding-orphaned-resources/</loc>
+    <loc>https://www.errush.org/blogposts/finding-orphaned-resources/</loc>
     <lastmod>2023-03-15T10:00:00+01:00</lastmod>
   </url><url>
-    <loc>/tags/bicep/</loc>
+    <loc>https://www.errush.org/tags/bicep/</loc>
     <lastmod>2022-12-23T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>/blogposts/help-santa-secure-his-naughtylist/</loc>
+    <loc>https://www.errush.org/blogposts/help-santa-secure-his-naughtylist/</loc>
     <lastmod>2022-12-23T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>/tags/iac/</loc>
+    <loc>https://www.errush.org/tags/iac/</loc>
     <lastmod>2022-12-23T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>/tags/security/</loc>
+    <loc>https://www.errush.org/tags/security/</loc>
     <lastmod>2022-12-23T00:00:00+01:00</lastmod>
   </url><url>
-    <loc>/tags/azure-vm/</loc>
+    <loc>https://www.errush.org/tags/azure-vm/</loc>
     <lastmod>2022-08-04T12:34:42+02:00</lastmod>
   </url><url>
-    <loc>/blogposts/deploymentscripts-in-bicep/</loc>
+    <loc>https://www.errush.org/blogposts/deploymentscripts-in-bicep/</loc>
     <lastmod>2022-08-04T12:34:42+02:00</lastmod>
   </url><url>
-    <loc>/blogposts/query-azure-policy-compliance/</loc>
+    <loc>https://www.errush.org/blogposts/query-azure-policy-compliance/</loc>
     <lastmod>2022-05-20T17:48:39+02:00</lastmod>
   </url><url>
-    <loc>/tags/azure-paas/</loc>
+    <loc>https://www.errush.org/tags/azure-paas/</loc>
     <lastmod>2022-04-27T09:08:39+02:00</lastmod>
   </url><url>
-    <loc>/tags/azure-sql/</loc>
+    <loc>https://www.errush.org/tags/azure-sql/</loc>
     <lastmod>2022-04-27T09:08:39+02:00</lastmod>
   </url><url>
-    <loc>/blogposts/azure-sql-allowallazureip/</loc>
+    <loc>https://www.errush.org/blogposts/azure-sql-allowallazureip/</loc>
     <lastmod>2022-04-27T09:08:39+02:00</lastmod>
   </url><url>
-    <loc>/tags/compute/</loc>
+    <loc>https://www.errush.org/tags/compute/</loc>
     <lastmod>2022-04-22T09:53:13+02:00</lastmod>
   </url><url>
-    <loc>/blogposts/intro-to-automanage/</loc>
+    <loc>https://www.errush.org/blogposts/intro-to-automanage/</loc>
     <lastmod>2022-04-22T09:53:13+02:00</lastmod>
   </url><url>
-    <loc>/tags/azure-ad-connect/</loc>
+    <loc>https://www.errush.org/tags/azure-ad-connect/</loc>
     <lastmod>2022-03-23T13:57:21+01:00</lastmod>
   </url><url>
-    <loc>/tags/azure-firewall/</loc>
+    <loc>https://www.errush.org/tags/azure-firewall/</loc>
     <lastmod>2022-03-23T13:57:21+01:00</lastmod>
   </url><url>
-    <loc>/blogposts/azurefw-aadconnectruleset-bicep/</loc>
+    <loc>https://www.errush.org/blogposts/azurefw-aadconnectruleset-bicep/</loc>
     <lastmod>2022-03-23T13:57:21+01:00</lastmod>
   </url><url>
-    <loc>/tags/azure-operations/</loc>
+    <loc>https://www.errush.org/tags/azure-operations/</loc>
     <lastmod>2022-02-27T13:13:44+01:00</lastmod>
   </url><url>
-    <loc>/blogposts/update-management-with-azureautomation/</loc>
+    <loc>https://www.errush.org/blogposts/update-management-with-azureautomation/</loc>
     <lastmod>2022-02-27T13:13:44+01:00</lastmod>
   </url><url>
-    <loc>/tags/operations/</loc>
+    <loc>https://www.errush.org/tags/operations/</loc>
     <lastmod>2022-02-02T20:25:52+01:00</lastmod>
   </url><url>
-    <loc>/blogposts/run-command/</loc>
+    <loc>https://www.errush.org/blogposts/run-command/</loc>
     <lastmod>2022-02-02T20:25:52+01:00</lastmod>
   </url><url>
-    <loc>/blogposts/vm-operations-wo-rdp/</loc>
+    <loc>https://www.errush.org/blogposts/vm-operations-wo-rdp/</loc>
     <lastmod>2022-01-11T10:36:34+01:00</lastmod>
   </url><url>
-    <loc>/about/</loc>
+    <loc>https://www.errush.org/about/</loc>
   </url><url>
-    <loc>/speaking/</loc>
+    <loc>https://www.errush.org/speaking/</loc>
+  </url><url>
+    <loc>https://www.errush.org/search/</loc>
   </url>
 </urlset>

@@ -1,16 +1,75 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>VM operations in Azure without RDP - Erlend Rushfeldt - Blog</title>
-	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="">
-		<meta property="og:url" content="/blogposts/vm-operations-wo-rdp/">
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>VM operations in Azure without RDP | Erlend Rushfeldt - Blog</title>
+<meta name="keywords" content="Azure Compute, Azure VM, Operations, Azure Automation">
+<meta name="description" content="Explore ways to manage Azure virtual machines without connecting over Remote Desktop.">
+<meta name="author" content="Erlend Rushfeldt">
+<link rel="canonical" href="https://www.errush.org/blogposts/vm-operations-wo-rdp/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a1128323f6c408230533da3493f34d5f005d1034de5611771d0b0dfca3c76e20.css" integrity="sha256-oRKDI/bECCMFM9o0k/NNXwBdEDTeVhF3HQsN/KPHbiA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.errush.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://www.errush.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://www.errush.org/blogposts/vm-operations-wo-rdp/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<meta property="og:url" content="https://www.errush.org/blogposts/vm-operations-wo-rdp/">
   <meta property="og:site_name" content="Erlend Rushfeldt - Blog">
   <meta property="og:title" content="VM operations in Azure without RDP">
-  <meta property="og:description" content="The “Traditional” way to manage servers was to RDP or SSH into them and apply the changes you needed to do. And this was regarded as safe to do (Not by everyone of course) since you usually already were inside the office or datacenter. But when your servers are in another datacenter or even on the other side of the world, what can you do then? You can just open up RDP for your IP-address or a whole range of IP-addresses, but it is not recommended.">
-  <meta property="og:locale" content="en_us">
+  <meta property="og:description" content="Explore ways to manage Azure virtual machines without connecting over Remote Desktop.">
+  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
     <meta property="article:section" content="blogposts">
     <meta property="article:published_time" content="2022-01-11T10:36:34+01:00">
@@ -20,95 +79,151 @@
     <meta property="article:tag" content="Operations">
     <meta property="article:tag" content="Azure Automation">
 
-		
-  <meta itemprop="name" content="VM operations in Azure without RDP">
-  <meta itemprop="description" content="The “Traditional” way to manage servers was to RDP or SSH into them and apply the changes you needed to do. And this was regarded as safe to do (Not by everyone of course) since you usually already were inside the office or datacenter. But when your servers are in another datacenter or even on the other side of the world, what can you do then? You can just open up RDP for your IP-address or a whole range of IP-addresses, but it is not recommended.">
-  <meta itemprop="datePublished" content="2022-01-11T10:36:34+01:00">
-  <meta itemprop="dateModified" content="2022-01-11T10:36:34+01:00">
-  <meta itemprop="wordCount" content="1233">
-  <meta itemprop="keywords" content="Azure Compute,Azure VM,Operations,Azure Automation">
-		
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="VM operations in Azure without RDP">
-  <meta name="twitter:description" content="The “Traditional” way to manage servers was to RDP or SSH into them and apply the changes you needed to do. And this was regarded as safe to do (Not by everyone of course) since you usually already were inside the office or datacenter. But when your servers are in another datacenter or even on the other side of the world, what can you do then? You can just open up RDP for your IP-address or a whole range of IP-addresses, but it is not recommended.">
+  <meta name="twitter:description" content="Explore ways to manage Azure virtual machines without connecting over Remote Desktop.">
+      <meta name="twitter:site" content="@ErlendRushfeldt">
 
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="dns-prefetch" href="//fonts.googleapis.com">
-	<link rel="dns-prefetch" href="//fonts.gstatic.com">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700">
 
-	<link rel="stylesheet" href="/css/style.css">
-	
-
-	<link rel="shortcut icon" href="/favicon.ico">
-		
-		
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Blogposts",
+      "item": "https://www.errush.org/blogposts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "VM operations in Azure without RDP",
+      "item": "https://www.errush.org/blogposts/vm-operations-wo-rdp/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "VM operations in Azure without RDP",
+  "name": "VM operations in Azure without RDP",
+  "description": "Explore ways to manage Azure virtual machines without connecting over Remote Desktop.",
+  "keywords": [
+    "Azure Compute", "Azure VM", "Operations", "Azure Automation"
+  ],
+  "articleBody": "The “Traditional” way to manage servers was to RDP or SSH into them and apply the changes you needed to do. And this was regarded as safe to do (Not by everyone of course) since you usually already were inside the office or datacenter. But when your servers are in another datacenter or even on the other side of the world, what can you do then? You can just open up RDP for your IP-address or a whole range of IP-addresses, but it is not recommended.\nIn the 2020 Unit 42 Incident Response and Data Breach Report published by Palo alto Networks, it is reported that 50% of initial attacks was through RDP. There are services in Azure that makes using RDP safer (like Bastion or JIT-access), but in this series I will focus on services you can use to manage VMs without RDP. This article series will contain this post as an introduction before going into the different Azure services.\nHere are some services that can help you do common operations on your VM from the Azure Portal:\nRun scripts on your VM with Run command Let’s say you want to change a registry key or want to return a setting to the portal, the Run Command feature helps you! With Run Command you can choose from a set of pre-configured scripts from Microsoft, or you can run a custom script. Run command work for both Windows and Linux VMs, but there is more premade script for Windows.\nThere are some limitations to what you can do with Run Command custom scripts, here are a few of those restrictions:\nOutput is limited to the last 4,096 bytes. You can’t cancel a running script. Only one script can run at a time The maximum time a script can run is 90 minutes Script that prompt for input is not supported. You can find the Run Command feature in the portal by navigating to your VM and scroll down the left menu till you find the Run Command blade:\nTroubleshoot a network connection with Network watcher In Azure there is a lot of networking. And in the cloud with software defined networking, it might not always be as easy as “check if the cable is connected”. A feature that will help you with troubleshooting network connections in Azure is the Network Watcher, also known as “Connection Troubleshoot”.\nWith Network Watcher you specify which direction you want to test, inbound or outbound. Next you choose what’s your desired destination or source. Here you can choose your current IP-address, a specified IP-address, or an Azure service tag.\nFinally, you select what port you want to test. There are several commonly used services and ports that are pre-configured. So don’t worry if you don’t remember what port PostgreSQL uses! If you don’t find the service or port in the pre-configured list, you can also specify a custom port and what protocol it uses.\nWhen you click check connection Network Watcher will check if the port and protocol specified is allowed in or out of the VM. Now, the Connection troubleshoot will only check if the traffic is allowed or blocked in the Network Security Group for the VM and correlating Subnet. That means that even if Connection Troubleshoot says the traffic is allowed, it might still not work. There is thankfully a detailed version of the connection troubleshooter that is linked on the connection troubleshoot page.\nUpdate management using Azure Automation But what about Security patches and other updates? I don’t want the VM to install them whenever they are released without me knowing. Well, there is a solution for that too, and its way less complicated than creating a SCCM server and configuring WSUS on all servers.\nIn Azure Automation there is a feature that is called Update Management. Update Management is a free feature of Azure Automation that helps you patch both your Windows and Linux servers. With Update Management you get a centralized page where you can see and configure:\nVMs to enable the feature on Check compliance of VMs Define deployment schedule Deployment status Deploy application to VMs with Azure compute galleries In the initial config after deploying a VM, you might want to install an application on the VM for it to function. Microsoft changed the formerly known Shared Image Gallery to Azure compute gallery. The reason for the name change is that in addition to storing and sharing images, you can now do the same for application packages.\nWith Azure compute gallery you get the benefits of:\nGrouping and versioning of packages. Control access with Azure Role Based Access Control (RBAC). Install from storage account without a direct internet connection. Automatic deployment with a DeployIfNotExists policy. For example, let’s say that you want to update antivirus on all your servers. So instead of RDPing in to all your servers and update or install the new version, you can create an application package in Azure Compute Gallery and create an Azure Policy to automatically deploy the software to servers.\nCollect logs from your VM in the portal with Azure VM Inspector A first step in troubleshooting an application or service is often checking the logs on the server. In Azure there is a feature for VMs to collect event logs, configurations, settings, and registry keys. Then read through the report directly from the portal. This feature is called VM Inspector and is per January of 2022 still in preview. That means that you will have to enable the feature for your subscription.\nNote: Microsoft does not recommend using preview features in production and the price of a service may change when it goes globally available.\nThere are some prerequisites for VM Inspector. You need to have managed disks on your VM, the disks can’t be encrypted, and since it is in preview there are a limited amount of regions where it is available. After you have enabled VM Inspector on your subscription you need to connect it to an existing storage account or creating a new one. Once you have connected it to a storage account, you can create your first report! After the report is finished, it will be stored as a zip-file in the connected storage account.\nThis tool combined with the Run Command feature makes it possible to troubleshoot and fix most configuration and other simple errors remotely!\nManage certificates and secrets with Azure Key Vault Management of certificates can be an unappreciated job. It can include waking up at 07:00 on a Sunday to change a certificate and getting yelled at Monday morning cause an undocumented application that used the certificate is now partly unavailable for users. All this headache could be avoided by using Azure Key Vault and some of its features for managing and distributing certificates and secrets!\nAzure Key Vault lets you generate, import, or even buy a managed certificate. With generated and managed certificates you can configure automatic renewal of the certificates. You can then install the Azure Key Vault extension on your VMs and have them automatically deploy the new versions of the certificate to the VM.\nConclusion In this blog I gave a quick introduction to some tools and features in Azure that can help you manage your servers on an OS level without needing to RDP into them. Going forward I will create follow up blogs going further into these features.\n",
+  "wordCount" : "1233",
+  "inLanguage": "en",
+  "datePublished": "2022-01-11T10:36:34+01:00",
+  "dateModified": "2022-01-11T10:36:34+01:00",
+  "author":{
+    "@type": "Person",
+    "name": "Erlend Rushfeldt"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.errush.org/blogposts/vm-operations-wo-rdp/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Erlend Rushfeldt - Blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.errush.org/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
-<body class="body">
-	<div class="container container--outer">
-		<header class="header">
-	<div class="container header__container">
-		
-	<div class="logo">
-		<a class="logo__link" href="/" title="Erlend Rushfeldt - Blog" rel="home">
-			<div class="logo__item logo__text">
-					<div class="logo__title">Erlend Rushfeldt - Blog</div>
-					
-				</div>
-		</a>
-	</div>
-		
-<nav class="menu">
-	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
-		<span class="menu__btn-title" tabindex="-1">Menu</span>
-	</button>
-	<ul class="menu__list">
-		<li class="menu__item">
-			<a class="menu__link" href="/about/">
-				
-				<span class="menu__text">About me</span>
-				
-			</a>
-		</li>
-		<li class="menu__item">
-			<a class="menu__link" href="/speaking/">
-				
-				<span class="menu__text">Public Speaking</span>
-				
-			</a>
-		</li>
-	</ul>
-</nav>
-
-	</div>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav" aria-label="Main navigation">
+        <div class="logo">
+            <a href="https://www.errush.org/" accesskey="h" title="Erlend Rushfeldt - Blog (Alt + H)">Erlend Rushfeldt - Blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.errush.org/blogposts/" title="Articles">
+                    <span>Articles</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/tags/" title="Topics">
+                    <span>Topics</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/about/" title="About me">
+                    <span>About me</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/speaking/" title="Public Speaking">
+                    <span>Public Speaking</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
 </header>
-		<div class="wrapper flex">
-			<div class="primary">
-			
-<main class="main" role="main">
-	<article class="post">
-		<header class="post__header">
-			<h1 class="post__title">VM operations in Azure without RDP</h1>
-			<p class="post__lead">How do you manage your VMs in Azure without needing to RDP to them?</p>
-			<div class="post__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2022-01-11T10:36:34&#43;01:00">11-01-2022</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-		</header>
-		
-	<figure class="post__thumbnail thumbnail">
-		
-		<img class="thumbnail__image" src="/img/azure-operations-wo-rdp.PNG" alt="VM operations in Azure without RDP">
-		
-	</figure><div class="content post__content clearfix">
-			<p>The &ldquo;Traditional&rdquo; way to manage servers was to RDP or SSH into them and apply the changes you needed to do. And this was regarded as safe to do (Not by everyone of course) since you usually already were inside the office or datacenter. But when your servers are in another datacenter or even on the other side of the world, what can you do then?
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      VM operations in Azure without RDP
+    </h1>
+    <div class="post-description">
+      How do you manage your VMs in Azure without needing to RDP to them?
+    </div>
+    <div class="post-meta">
+
+<span title='2022-01-11T10:36:34+01:00'>11-01-2022</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span>
+
+</div>
+  </header> 
+<figure class="entry-cover">
+            <img loading="eager" src="https://www.errush.org/img/azure-operations-wo-rdp.PNG" width="431" height="388" alt="">
+        
+</figure>
+  <div class="post-content md-content"><p>The &ldquo;Traditional&rdquo; way to manage servers was to RDP or SSH into them and apply the changes you needed to do. And this was regarded as safe to do (Not by everyone of course) since you usually already were inside the office or datacenter. But when your servers are in another datacenter or even on the other side of the world, what can you do then?
 You can just open up RDP for your IP-address or a whole range of IP-addresses, but it is not recommended.</p>
 <p>In the <a href="https://www.paloaltonetworks.com/resources/research/2020-unit42-incident-response-and-data-breach-report">2020 Unit 42 Incident Response and Data Breach Report</a> published by Palo alto Networks, it is reported that 50% of initial attacks was through RDP.
 There are services in Azure that makes using RDP safer (like Bastion or JIT-access), but in this series I will focus on services you can use to manage VMs without RDP.
 This article series will contain this post as an introduction before going into the different Azure services.</p>
 <p>Here are some services that can help you do common operations on your VM from the Azure Portal:</p>
-<h2 id="run-scripts-on-your-vm-with-run-command">Run scripts on your VM with Run command</h2>
+<h2 id="run-scripts-on-your-vm-with-run-command">Run scripts on your VM with Run command<a hidden class="anchor" aria-hidden="true" href="#run-scripts-on-your-vm-with-run-command">#</a></h2>
 <p>Let&rsquo;s say you want to change a registry key or want to return a setting to the portal, the Run Command feature helps you! With Run Command you can choose from a set of pre-configured scripts from Microsoft, or you can run a custom script. Run command work for both Windows and Linux VMs, but there is more premade script for Windows.</p>
 <p>There are some limitations to what you can do with Run Command custom scripts, here are a few of those restrictions:</p>
 <ul>
@@ -119,14 +234,14 @@ This article series will contain this post as an introduction before going into 
 <li>Script that prompt for input is not supported.</li>
 </ul>
 <p>You can find the Run Command feature in the portal by navigating to your VM and scroll down the left menu till you find the Run Command blade:</p>
-<p><img src="/img/Azure-run-command.PNG" alt="Run command feature"></p>
-<h2 id="troubleshoot-a-network-connection-with-network-watcher">Troubleshoot a network connection with Network watcher</h2>
+<p><img alt="Run command feature" height="692" loading="lazy" src="/img/Azure-run-command.PNG" width="1899"></p>
+<h2 id="troubleshoot-a-network-connection-with-network-watcher">Troubleshoot a network connection with Network watcher<a hidden class="anchor" aria-hidden="true" href="#troubleshoot-a-network-connection-with-network-watcher">#</a></h2>
 <p>In Azure there is a lot of networking. And in the cloud with software defined networking, it might not always be as easy as &ldquo;check if the cable is connected&rdquo;. A feature that will help you with troubleshooting network connections in Azure is the Network Watcher, also known as &ldquo;Connection Troubleshoot&rdquo;.</p>
-<p><img src="/img/Connection-troubleshoot.PNG" alt="Connection Troubleshoot"></p>
+<p><img alt="Connection Troubleshoot" height="875" loading="lazy" src="/img/Connection-troubleshoot.PNG" width="1391"></p>
 <p>With Network Watcher you specify which direction you want to test, inbound or outbound. Next you choose what&rsquo;s your desired destination or source. Here you can choose your current IP-address, a specified IP-address, or an <a href="https://docs.microsoft.com/en-us/azure/virtual-network/service-tags-overview#available-service-tags">Azure service tag</a>.</p>
 <p>Finally, you select what port you want to test. There are several commonly used services and ports that are pre-configured. So don&rsquo;t worry if you don&rsquo;t remember what port PostgreSQL uses! If you don&rsquo;t find the service or port in the pre-configured list, you can also specify a custom port and what protocol it uses.</p>
 <p>When you click <strong>check connection</strong> Network Watcher will check if the port and protocol specified is allowed in or out of the VM. Now, the Connection troubleshoot will only check if the traffic is allowed or blocked in the Network Security Group for the VM and correlating Subnet. That means that even if Connection Troubleshoot says the traffic is allowed, it might still not work. There is thankfully a detailed version of the connection troubleshooter that is linked on the connection troubleshoot page.</p>
-<h2 id="update-management-using-azure-automation">Update management using Azure Automation</h2>
+<h2 id="update-management-using-azure-automation">Update management using Azure Automation<a hidden class="anchor" aria-hidden="true" href="#update-management-using-azure-automation">#</a></h2>
 <p>But what about Security patches and other updates? I don&rsquo;t want the VM to install them whenever they are released without me knowing. Well, there is a solution for that too, and its way less complicated than creating a SCCM server and configuring WSUS on all servers.</p>
 <p>In Azure Automation there is a feature that is called Update Management. Update Management is a free feature of Azure Automation that helps you patch both your Windows and Linux servers. With Update Management you get a centralized page where you can see and configure:</p>
 <ul>
@@ -135,7 +250,7 @@ This article series will contain this post as an introduction before going into 
 <li>Define deployment schedule</li>
 <li>Deployment status</li>
 </ul>
-<h2 id="deploy-application-to-vms-with-azure-compute-galleries">Deploy application to VMs with Azure compute galleries</h2>
+<h2 id="deploy-application-to-vms-with-azure-compute-galleries">Deploy application to VMs with Azure compute galleries<a hidden class="anchor" aria-hidden="true" href="#deploy-application-to-vms-with-azure-compute-galleries">#</a></h2>
 <p>In the initial config after deploying a VM, you might want to install an application on the VM for it to function. Microsoft changed the formerly known Shared Image Gallery to Azure compute gallery. The reason for the name change is that in addition to storing and sharing images, you can now do the same for application packages.</p>
 <p>With Azure compute gallery you get the benefits of:</p>
 <ul>
@@ -145,136 +260,130 @@ This article series will contain this post as an introduction before going into 
 <li>Automatic deployment with a DeployIfNotExists policy.</li>
 </ul>
 <p>For example, let&rsquo;s say that you want to update antivirus on all your servers. So instead of RDPing in to all your servers and update or install the new version, you can create an application package in Azure Compute Gallery and create an Azure Policy to automatically deploy the software to servers.</p>
-<h2 id="collect-logs-from-your-vm-in-the-portal-with-azure-vm-inspector">Collect logs from your VM in the portal with Azure VM Inspector</h2>
+<h2 id="collect-logs-from-your-vm-in-the-portal-with-azure-vm-inspector">Collect logs from your VM in the portal with Azure VM Inspector<a hidden class="anchor" aria-hidden="true" href="#collect-logs-from-your-vm-in-the-portal-with-azure-vm-inspector">#</a></h2>
 <p>A first step in troubleshooting an application or service is often checking the logs on the server. In Azure there is a feature for VMs to collect event logs, configurations, settings, and registry keys. Then read through the report directly from the portal. This feature is called VM Inspector and is per January of 2022 still in preview. That means that you will have to enable the feature for your subscription.</p>
 <p><strong>Note:</strong> Microsoft does not recommend using preview features in production and the price of a service may change when it goes globally available.</p>
 <p>There are some prerequisites for VM Inspector. You need to have managed disks on your VM, the disks can&rsquo;t be encrypted, and since it is in preview there are a limited amount of regions where it is available.
 After you have enabled VM Inspector on your subscription you need to connect it to an existing storage account or creating a new one. Once you have connected it to a storage account, you can create your first report! After the report is finished, it will be stored as a zip-file in the connected storage account.</p>
 <p>This tool combined with the Run Command feature makes it possible to troubleshoot and fix most configuration and other simple errors remotely!</p>
-<h2 id="manage-certificates-and-secrets-with-azure-key-vault">Manage certificates and secrets with Azure Key Vault</h2>
+<h2 id="manage-certificates-and-secrets-with-azure-key-vault">Manage certificates and secrets with Azure Key Vault<a hidden class="anchor" aria-hidden="true" href="#manage-certificates-and-secrets-with-azure-key-vault">#</a></h2>
 <p>Management of certificates can be an unappreciated job. It can include waking up at 07:00 on a Sunday to change a certificate and getting yelled at Monday morning cause an undocumented application that used the certificate is now partly unavailable for users. All this headache could be avoided by using Azure Key Vault and some of its features for managing and distributing certificates and secrets!</p>
 <p>Azure Key Vault lets you generate, import, or even buy a managed certificate. With generated and managed certificates you can configure automatic renewal of the certificates. You can then install the Azure Key Vault extension on your VMs and have them automatically deploy the new versions of the certificate to the VM.</p>
-<h2 id="conclusion">Conclusion</h2>
+<h2 id="conclusion">Conclusion<a hidden class="anchor" aria-hidden="true" href="#conclusion">#</a></h2>
 <p>In this blog I gave a quick introduction to some tools and features in Azure that can help you manage your servers on an OS level without needing to RDP into them. Going forward I will create follow up blogs going further into these features.</p>
 
-		</div>
-		<footer class="post__footer">
-			
-<div class="post__tags tags clearfix">
-	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M4 0h8s2 0 4 2l15 15s2 2 0 4L21 31s-2 2-4 0L2 16s-2-2-2-4V3s0-3 4-3m3 10a3 3 0 0 0 0-6 3 3 0 0 0 0 6"/></svg>
-	<ul class="tags__list">
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/azure-compute/" rel="tag">Azure Compute</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/azure-vm/" rel="tag">Azure VM</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/operations/" rel="tag">Operations</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/azure-automation/" rel="tag">Azure Automation</a>
-		</li>
-	</ul>
-</div>
-		</footer>
-	</article>
-</main>
 
+  </div>
 
-<nav class="pager flex">
-	<div class="pager__item pager__item--next">
-		<a class="pager__link" href="/blogposts/run-command/" rel="next">
-			<span class="pager__subtitle">Next&thinsp;»</span>
-			<p class="pager__title">Use Run Command to run scripts on your VM</p>
-		</a>
-	</div>
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://www.errush.org/tags/azure-compute/">Azure Compute</a></li>
+      <li><a href="https://www.errush.org/tags/azure-vm/">Azure VM</a></li>
+      <li><a href="https://www.errush.org/tags/operations/">Operations</a></li>
+      <li><a href="https://www.errush.org/tags/azure-automation/">Azure Automation</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.errush.org/">Erlend Rushfeldt - Blog</a></span> · 
+
+    
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<nav aria-label="Page actions">
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
 </nav>
 
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
 
-			</div>
-			<aside class="sidebar">
-<div class="widget-recent widget">
-	<h4 class="widget__title">Recent Posts</h4>
-	<div class="widget__content">
-		<ul class="widget__list">
-			<li class="widget__item"><a class="widget__link" href="/blogposts/new-asp-v4-ga/">New App Service Plan v4 SKUs go GA</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/cost-optimizing-azure-monitor/">Cost Optimizing Azure Monitor</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/log-analytics-agent-deprecation/">Log Analytics Agent deprecation - Prepare for the end</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/santas-magic-cost-management-automation/">Santa´s Magic Cost Management Automation</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/azurebacktoschool23/">Automate common cost optimizations</a></li>
-		</ul>
-	</div>
-</div>
-<div class="widget-taglist widget">
-	<h4 class="widget__title">Tags</h4>
-	<div class="widget__content">
-		<a class="widget-taglist__link widget__link btn" href="/tags/app-services/" title="App Services">App Services</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/automation/" title="Automation">Automation</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-ad-connect/" title="Azure AD Connect">Azure AD Connect</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-automation/" title="Azure Automation">Azure Automation</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-compute/" title="Azure Compute">Azure Compute</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-firewall/" title="Azure Firewall">Azure Firewall</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-monitor/" title="Azure Monitor">Azure Monitor</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-operations/" title="Azure Operations">Azure Operations</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-paas/" title="Azure PaaS">Azure PaaS</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-policy/" title="Azure Policy">Azure Policy</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-resource-graph/" title="Azure Resource Graph">Azure Resource Graph</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-spring-clean/" title="Azure Spring Clean">Azure Spring Clean</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-sql/" title="Azure SQL">Azure SQL</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-vm/" title="Azure VM">Azure VM</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/bicep/" title="Bicep">Bicep</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/compute/" title="Compute">Compute</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/cost-management/" title="Cost Management">Cost Management</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/cost-optimization/" title="Cost Optimization">Cost Optimization</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/festive-tech-calendar/" title="Festive Tech Calendar">Festive Tech Calendar</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/governance/" title="Governance">Governance</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/iac/" title="IaC">IaC</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/kql/" title="KQL">KQL</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/news/" title="News">News</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/operations/" title="Operations">Operations</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/powershell/" title="PowerShell">PowerShell</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/public-speaking/" title="Public Speaking">Public Speaking</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/security/" title="Security">Security</a>
-	</div>
-</div>
-<div class="widget-social widget">
-	<h4 class="widget-social__title widget__title">Social</h4>
-	<div class="widget-social__content widget__content">
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="Twitter" rel="noopener noreferrer" href="https://twitter.com/@ErlendRushfeldt" target="_blank">
-				<svg class="widget-social__link-icon icon icon-twitter" width="24" height="24" viewBox="0 0 384 312"><path d="m384 36.9c-14.1 6.3-29.3 10.5-45.2 12.4 16.3-9.7 28.8-25.2 34.6-43.6-15.2 9-32.1 15.6-50 19.1-14.4-15.2-34.9-24.8-57.5-24.8-43.5 0-78.8 35.3-78.8 78.8 0 6.2.7 12.2 2 17.9-65.5-3.3-123.5-34.6-162.4-82.3-6.7 11.6-10.6 25.2-10.6 39.6 0 27.3 13.9 51.4 35 65.6-12.9-.4-25.1-4-35.7-9.9v1c0 38.2 27.2 70 63.2 77.2-6.6 1.8-13.6 2.8-20.8 2.8-5.1 0-10-.5-14.8-1.4 10 31.3 39.1 54.1 73.6 54.7-27 21.1-60.9 33.7-97.8 33.7-6.4 0-12.6-.4-18.8-1.1 34.9 22.4 76.3 35.4 120.8 35.4 144.9 0 224.1-120 224.1-224.1 0-3.4-.1-6.8-.2-10.2 15.4-11.1 28.7-25 39.3-40.8z"/></svg>
-				<span>Twitter</span>
-			</a>
-		</div>
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="LinkedIn" rel="noopener noreferrer" href="https://linkedin.com/in/erlend-rushfeldt-b0a92a159" target="_blank">
-				<svg class="widget-social__link-icon icon icon-linkedin" width="24" height="24" viewBox="0 0 352 352"><path d="M0,40v272c0,21.9,18.1,40,40,40h272c21.9,0,40-18.1,40-40V40c0-21.9-18.1-40-40-40H40C18.1,0,0,18.1,0,40z M312,32 c4.6,0,8,3.4,8,8v272c0,4.6-3.4,8-8,8H40c-4.6,0-8-3.4-8-8V40c0-4.6,3.4-8,8-8H312z M59.5,87c0,15.2,12.3,27.5,27.5,27.5 c15.2,0,27.5-12.3,27.5-27.5c0-15.2-12.3-27.5-27.5-27.5C71.8,59.5,59.5,71.8,59.5,87z M187,157h-1v-21h-45v152h47v-75 c0-19.8,3.9-39,28.5-39c24.2,0,24.5,22.4,24.5,40v74h47v-83.5c0-40.9-8.7-72-56.5-72C208.5,132.5,193.3,145.1,187,157z M64,288h47.5 V136H64V288z"/></svg>
-				<span>LinkedIn</span>
-			</a>
-		</div>
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="GitHub" rel="noopener noreferrer" href="https://github.com/Fr3xzy" target="_blank">
-				<svg class="widget-social__link-icon icon icon-github" width="24" height="24" viewBox="0 0 384 374"><path d="m192 0c-106.1 0-192 85.8-192 191.7 0 84.7 55 156.6 131.3 181.9 9.6 1.8 13.1-4.2 13.1-9.2 0-4.6-.2-16.6-.3-32.6-53.4 11.6-64.7-25.7-64.7-25.7-8.7-22.1-21.3-28-21.3-28-17.4-11.9 1.3-11.6 1.3-11.6 19.3 1.4 29.4 19.8 29.4 19.8 17.1 29.3 44.9 20.8 55.9 15.9 1.7-12.4 6.7-20.8 12.2-25.6-42.6-4.8-87.5-21.3-87.5-94.8 0-20.9 7.5-38 19.8-51.4-2-4.9-8.6-24.3 1.9-50.7 0 0 16.1-5.2 52.8 19.7 15.3-4.2 31.7-6.4 48.1-6.5 16.3.1 32.7 2.2 48.1 6.5 36.7-24.8 52.8-19.7 52.8-19.7 10.5 26.4 3.9 45.9 1.9 50.7 12.3 13.4 19.7 30.5 19.7 51.4 0 73.7-44.9 89.9-87.7 94.6 6.9 5.9 13 17.6 13 35.5 0 25.6-.2 46.3-.2 52.6 0 5.1 3.5 11.1 13.2 9.2 76.2-25.5 131.2-97.3 131.2-182 0-105.9-86-191.7-192-191.7z"/></svg>
-				<span>GitHub</span>
-			</a>
-		</div>
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
 
-		
-	</div>
-</div>
-</aside>
-		</div>
-		<footer class="footer">
-	<div class="container footer__container flex">
-		
-		<div class="footer__copyright">
-			&copy; 2025 Erlend Rushfeldt - Blog.
-			<span class="footer__copyright-credits">Generated with <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> and <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a> theme.</span>
-		</div>
-	</div>
-</footer>
-	</div>
-<script async defer src="/js/menu.js"></script>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
 </body>
+
 </html>

@@ -1,200 +1,221 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Tags on Erlend Rushfeldt - Blog</title>
-    <link>/tags/</link>
+    <link>https://www.errush.org/tags/</link>
     <description>Recent content in Tags on Erlend Rushfeldt - Blog</description>
     <generator>Hugo</generator>
-    <language>en-us</language>
-    <lastBuildDate>Thu, 25 Sep 2025 14:20:10 +0200</lastBuildDate>
-    <atom:link href="/tags/index.xml" rel="self" type="application/rss+xml" />
+    <language>en-US</language>
+    <lastBuildDate>Wed, 02 Dec 2026 08:30:37 +0100</lastBuildDate>
+    <atom:link href="https://www.errush.org/tags/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>GitHub Pages</title>
+      <link>https://www.errush.org/tags/github-pages/</link>
+      <pubDate>Wed, 02 Dec 2026 08:30:37 +0100</pubDate>
+      <guid>https://www.errush.org/tags/github-pages/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>Portfolio</title>
+      <link>https://www.errush.org/tags/portfolio/</link>
+      <pubDate>Wed, 02 Dec 2026 08:30:37 +0100</pubDate>
+      <guid>https://www.errush.org/tags/portfolio/</guid>
+      <description></description>
+    </item>
+    <item>
+      <title>React</title>
+      <link>https://www.errush.org/tags/react/</link>
+      <pubDate>Wed, 02 Dec 2026 08:30:37 +0100</pubDate>
+      <guid>https://www.errush.org/tags/react/</guid>
+      <description></description>
+    </item>
     <item>
       <title>App Services</title>
-      <link>/tags/app-services/</link>
+      <link>https://www.errush.org/tags/app-services/</link>
       <pubDate>Thu, 25 Sep 2025 14:20:10 +0200</pubDate>
-      <guid>/tags/app-services/</guid>
+      <guid>https://www.errush.org/tags/app-services/</guid>
       <description></description>
     </item>
     <item>
       <title>Cost Optimization</title>
-      <link>/tags/cost-optimization/</link>
+      <link>https://www.errush.org/tags/cost-optimization/</link>
       <pubDate>Thu, 25 Sep 2025 14:20:10 +0200</pubDate>
-      <guid>/tags/cost-optimization/</guid>
+      <guid>https://www.errush.org/tags/cost-optimization/</guid>
       <description></description>
     </item>
     <item>
       <title>News</title>
-      <link>/tags/news/</link>
+      <link>https://www.errush.org/tags/news/</link>
       <pubDate>Thu, 25 Sep 2025 14:20:10 +0200</pubDate>
-      <guid>/tags/news/</guid>
+      <guid>https://www.errush.org/tags/news/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure Monitor</title>
-      <link>/tags/azure-monitor/</link>
+      <link>https://www.errush.org/tags/azure-monitor/</link>
       <pubDate>Mon, 03 Mar 2025 10:30:21 +0100</pubDate>
-      <guid>/tags/azure-monitor/</guid>
+      <guid>https://www.errush.org/tags/azure-monitor/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure Spring Clean</title>
-      <link>/tags/azure-spring-clean/</link>
+      <link>https://www.errush.org/tags/azure-spring-clean/</link>
       <pubDate>Mon, 03 Mar 2025 10:30:21 +0100</pubDate>
-      <guid>/tags/azure-spring-clean/</guid>
+      <guid>https://www.errush.org/tags/azure-spring-clean/</guid>
       <description></description>
     </item>
     <item>
       <title>Governance</title>
-      <link>/tags/governance/</link>
+      <link>https://www.errush.org/tags/governance/</link>
       <pubDate>Mon, 03 Mar 2025 10:30:21 +0100</pubDate>
-      <guid>/tags/governance/</guid>
+      <guid>https://www.errush.org/tags/governance/</guid>
       <description></description>
     </item>
     <item>
       <title>KQL</title>
-      <link>/tags/kql/</link>
+      <link>https://www.errush.org/tags/kql/</link>
       <pubDate>Mon, 03 Mar 2025 10:30:21 +0100</pubDate>
-      <guid>/tags/kql/</guid>
+      <guid>https://www.errush.org/tags/kql/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure Automation</title>
-      <link>/tags/azure-automation/</link>
+      <link>https://www.errush.org/tags/azure-automation/</link>
       <pubDate>Wed, 06 Mar 2024 18:27:58 +0100</pubDate>
-      <guid>/tags/azure-automation/</guid>
+      <guid>https://www.errush.org/tags/azure-automation/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure Compute</title>
-      <link>/tags/azure-compute/</link>
+      <link>https://www.errush.org/tags/azure-compute/</link>
       <pubDate>Wed, 06 Mar 2024 18:27:58 +0100</pubDate>
-      <guid>/tags/azure-compute/</guid>
+      <guid>https://www.errush.org/tags/azure-compute/</guid>
       <description></description>
     </item>
     <item>
       <title>Automation</title>
-      <link>/tags/automation/</link>
+      <link>https://www.errush.org/tags/automation/</link>
       <pubDate>Tue, 05 Dec 2023 00:00:00 +0100</pubDate>
-      <guid>/tags/automation/</guid>
+      <guid>https://www.errush.org/tags/automation/</guid>
       <description></description>
     </item>
     <item>
       <title>Cost Management</title>
-      <link>/tags/cost-management/</link>
+      <link>https://www.errush.org/tags/cost-management/</link>
       <pubDate>Tue, 05 Dec 2023 00:00:00 +0100</pubDate>
-      <guid>/tags/cost-management/</guid>
+      <guid>https://www.errush.org/tags/cost-management/</guid>
       <description></description>
     </item>
     <item>
       <title>Festive Tech Calendar</title>
-      <link>/tags/festive-tech-calendar/</link>
+      <link>https://www.errush.org/tags/festive-tech-calendar/</link>
       <pubDate>Tue, 05 Dec 2023 00:00:00 +0100</pubDate>
-      <guid>/tags/festive-tech-calendar/</guid>
+      <guid>https://www.errush.org/tags/festive-tech-calendar/</guid>
       <description></description>
     </item>
     <item>
       <title>PowerShell</title>
-      <link>/tags/powershell/</link>
+      <link>https://www.errush.org/tags/powershell/</link>
       <pubDate>Sat, 02 Sep 2023 10:49:59 +0200</pubDate>
-      <guid>/tags/powershell/</guid>
+      <guid>https://www.errush.org/tags/powershell/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure Policy</title>
-      <link>/tags/azure-policy/</link>
+      <link>https://www.errush.org/tags/azure-policy/</link>
       <pubDate>Mon, 12 Jun 2023 22:27:19 +0200</pubDate>
-      <guid>/tags/azure-policy/</guid>
+      <guid>https://www.errush.org/tags/azure-policy/</guid>
       <description></description>
     </item>
     <item>
       <title>Public Speaking</title>
-      <link>/tags/public-speaking/</link>
+      <link>https://www.errush.org/tags/public-speaking/</link>
       <pubDate>Mon, 12 Jun 2023 22:27:19 +0200</pubDate>
-      <guid>/tags/public-speaking/</guid>
+      <guid>https://www.errush.org/tags/public-speaking/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure Resource Graph</title>
-      <link>/tags/azure-resource-graph/</link>
+      <link>https://www.errush.org/tags/azure-resource-graph/</link>
       <pubDate>Wed, 15 Mar 2023 10:00:00 +0100</pubDate>
-      <guid>/tags/azure-resource-graph/</guid>
+      <guid>https://www.errush.org/tags/azure-resource-graph/</guid>
       <description></description>
     </item>
     <item>
       <title>Bicep</title>
-      <link>/tags/bicep/</link>
+      <link>https://www.errush.org/tags/bicep/</link>
       <pubDate>Fri, 23 Dec 2022 00:00:00 +0100</pubDate>
-      <guid>/tags/bicep/</guid>
+      <guid>https://www.errush.org/tags/bicep/</guid>
       <description></description>
     </item>
     <item>
-      <title>IaC</title>
-      <link>/tags/iac/</link>
+      <title>IAC</title>
+      <link>https://www.errush.org/tags/iac/</link>
       <pubDate>Fri, 23 Dec 2022 00:00:00 +0100</pubDate>
-      <guid>/tags/iac/</guid>
+      <guid>https://www.errush.org/tags/iac/</guid>
       <description></description>
     </item>
     <item>
       <title>Security</title>
-      <link>/tags/security/</link>
+      <link>https://www.errush.org/tags/security/</link>
       <pubDate>Fri, 23 Dec 2022 00:00:00 +0100</pubDate>
-      <guid>/tags/security/</guid>
+      <guid>https://www.errush.org/tags/security/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure VM</title>
-      <link>/tags/azure-vm/</link>
+      <link>https://www.errush.org/tags/azure-vm/</link>
       <pubDate>Thu, 04 Aug 2022 12:34:42 +0200</pubDate>
-      <guid>/tags/azure-vm/</guid>
+      <guid>https://www.errush.org/tags/azure-vm/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure PaaS</title>
-      <link>/tags/azure-paas/</link>
+      <link>https://www.errush.org/tags/azure-paas/</link>
       <pubDate>Wed, 27 Apr 2022 09:08:39 +0200</pubDate>
-      <guid>/tags/azure-paas/</guid>
+      <guid>https://www.errush.org/tags/azure-paas/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure SQL</title>
-      <link>/tags/azure-sql/</link>
+      <link>https://www.errush.org/tags/azure-sql/</link>
       <pubDate>Wed, 27 Apr 2022 09:08:39 +0200</pubDate>
-      <guid>/tags/azure-sql/</guid>
+      <guid>https://www.errush.org/tags/azure-sql/</guid>
       <description></description>
     </item>
     <item>
       <title>Compute</title>
-      <link>/tags/compute/</link>
+      <link>https://www.errush.org/tags/compute/</link>
       <pubDate>Fri, 22 Apr 2022 09:53:13 +0200</pubDate>
-      <guid>/tags/compute/</guid>
+      <guid>https://www.errush.org/tags/compute/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure AD Connect</title>
-      <link>/tags/azure-ad-connect/</link>
+      <link>https://www.errush.org/tags/azure-ad-connect/</link>
       <pubDate>Wed, 23 Mar 2022 13:57:21 +0100</pubDate>
-      <guid>/tags/azure-ad-connect/</guid>
+      <guid>https://www.errush.org/tags/azure-ad-connect/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure Firewall</title>
-      <link>/tags/azure-firewall/</link>
+      <link>https://www.errush.org/tags/azure-firewall/</link>
       <pubDate>Wed, 23 Mar 2022 13:57:21 +0100</pubDate>
-      <guid>/tags/azure-firewall/</guid>
+      <guid>https://www.errush.org/tags/azure-firewall/</guid>
       <description></description>
     </item>
     <item>
       <title>Azure Operations</title>
-      <link>/tags/azure-operations/</link>
+      <link>https://www.errush.org/tags/azure-operations/</link>
       <pubDate>Sun, 27 Feb 2022 13:13:44 +0100</pubDate>
-      <guid>/tags/azure-operations/</guid>
+      <guid>https://www.errush.org/tags/azure-operations/</guid>
       <description></description>
     </item>
     <item>
       <title>Operations</title>
-      <link>/tags/operations/</link>
+      <link>https://www.errush.org/tags/operations/</link>
       <pubDate>Wed, 02 Feb 2022 20:25:52 +0100</pubDate>
-      <guid>/tags/operations/</guid>
+      <guid>https://www.errush.org/tags/operations/</guid>
       <description></description>
     </item>
   </channel>

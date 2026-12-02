@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>PowerShell on Erlend Rushfeldt - Blog</title>
-    <link>/tags/powershell/</link>
+    <link>https://www.errush.org/tags/powershell/</link>
     <description>Recent content in PowerShell on Erlend Rushfeldt - Blog</description>
     <generator>Hugo</generator>
-    <language>en-us</language>
+    <language>en-US</language>
     <lastBuildDate>Sat, 02 Sep 2023 10:49:59 +0200</lastBuildDate>
-    <atom:link href="/tags/powershell/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://www.errush.org/tags/powershell/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Automate common cost optimizations</title>
-      <link>/blogposts/azurebacktoschool23/</link>
+      <link>https://www.errush.org/blogposts/azurebacktoschool23/</link>
       <pubDate>Sat, 02 Sep 2023 10:49:59 +0200</pubDate>
-      <guid>/blogposts/azurebacktoschool23/</guid>
-      <description>&lt;p&gt;Most of the common Azure cost optimizations are quick-fixes. These could include Public IPs that have been forgotten, VM Snapshots that have been lying around for too long or VMs that are stopped, but not deallocated. To have good cost hygiene in your environment, you could automate this using Azure Automation. In this article, I will show you how to automate common cost optimizations. Please check out &lt;a href=&#34;https://azurebacktoschool.github.io/&#34;&gt;Azure Back to School&lt;/a&gt; for more good content from the Azure Community&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/azurebacktoschool23/</guid>
+      <description>Post for Azure back to school 2023</description>
     </item>
   </channel>
 </rss>
