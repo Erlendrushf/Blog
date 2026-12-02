@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Azure Monitor on Erlend Rushfeldt - Blog</title>
-    <link>/tags/azure-monitor/</link>
+    <link>https://www.errush.org/tags/azure-monitor/</link>
     <description>Recent content in Azure Monitor on Erlend Rushfeldt - Blog</description>
     <generator>Hugo</generator>
-    <language>en-us</language>
+    <language>en-US</language>
     <lastBuildDate>Mon, 03 Mar 2025 10:30:21 +0100</lastBuildDate>
-    <atom:link href="/tags/azure-monitor/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://www.errush.org/tags/azure-monitor/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Cost Optimizing Azure Monitor</title>
-      <link>/blogposts/cost-optimizing-azure-monitor/</link>
+      <link>https://www.errush.org/blogposts/cost-optimizing-azure-monitor/</link>
       <pubDate>Mon, 03 Mar 2025 10:30:21 +0100</pubDate>
-      <guid>/blogposts/cost-optimizing-azure-monitor/</guid>
-      <description>&lt;p&gt;Insight into your platform can be of huge benefit to both operations, developers and the security team, but logging to much can result in high costs. How can you optimize logging and monitoring to pay for only what you need. There are several ways to save on logging and some patterns and anti-patterns to be aware of to not overspend on logging. Let&amp;rsquo;s look at that now.&lt;/p&gt;&#xA;&lt;p&gt;Before we start, I would like to thank Thomas Thornton and Joe Carlyle who are once again hosting the Azure Spring Clean! And don&amp;rsquo;t forget to check out the other amazing contributions to the community event over at the &lt;a href=&#34;https://azurespringclean.com/&#34;&gt;Azure Spring clean website.&lt;/a&gt;&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/cost-optimizing-azure-monitor/</guid>
+      <description>Explore ways to manage Azure Monitor and Log Analytics costs, including workspace design and log ingestion.</description>
     </item>
   </channel>
 </rss>

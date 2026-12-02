@@ -1,530 +1,485 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Azure - Erlend Rushfeldt - Blog</title>
-	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="">
-		<meta property="og:url" content="/categories/azure/">
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Azure | Erlend Rushfeldt - Blog</title>
+<meta name="keywords" content="">
+<meta name="description" content="Practical articles on Azure, cloud operations, automation, and cost optimization.">
+<meta name="author" content="Erlend Rushfeldt">
+<link rel="canonical" href="https://www.errush.org/categories/azure/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a1128323f6c408230533da3493f34d5f005d1034de5611771d0b0dfca3c76e20.css" integrity="sha256-oRKDI/bECCMFM9o0k/NNXwBdEDTeVhF3HQsN/KPHbiA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.errush.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://www.errush.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" type="application/rss+xml" href="https://www.errush.org/categories/azure/index.xml" title="rss">
+<link rel="alternate" hreflang="en" href="https://www.errush.org/categories/azure/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<meta property="og:url" content="https://www.errush.org/categories/azure/">
   <meta property="og:site_name" content="Erlend Rushfeldt - Blog">
   <meta property="og:title" content="Azure">
-  <meta property="og:locale" content="en_us">
+  <meta property="og:description" content="Practical articles on Azure, cloud operations, automation, and cost optimization.">
+  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="website">
 
-		
-  <meta itemprop="name" content="Azure">
-  <meta itemprop="datePublished" content="2025-09-25T14:20:10+02:00">
-  <meta itemprop="dateModified" content="2025-09-25T14:20:10+02:00">
-		
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Azure">
+  <meta name="twitter:description" content="Practical articles on Azure, cloud operations, automation, and cost optimization.">
+      <meta name="twitter:site" content="@ErlendRushfeldt">
 
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="dns-prefetch" href="//fonts.googleapis.com">
-	<link rel="dns-prefetch" href="//fonts.gstatic.com">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700">
-
-	<link rel="stylesheet" href="/css/style.css">
-	
-	<link rel="alternate" type="application/rss+xml" href="/categories/azure/index.xml" title="Erlend Rushfeldt - Blog">
-
-	<link rel="shortcut icon" href="/favicon.ico">
-		
-		
 </head>
-<body class="body">
-	<div class="container container--outer">
-		<header class="header">
-	<div class="container header__container">
-		
-	<div class="logo">
-		<a class="logo__link" href="/" title="Erlend Rushfeldt - Blog" rel="home">
-			<div class="logo__item logo__text">
-					<div class="logo__title">Erlend Rushfeldt - Blog</div>
-					
-				</div>
-		</a>
-	</div>
-		
-<nav class="menu">
-	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
-		<span class="menu__btn-title" tabindex="-1">Menu</span>
-	</button>
-	<ul class="menu__list">
-		<li class="menu__item">
-			<a class="menu__link" href="/about/">
-				
-				<span class="menu__text">About me</span>
-				
-			</a>
-		</li>
-		<li class="menu__item">
-			<a class="menu__link" href="/speaking/">
-				
-				<span class="menu__text">Public Speaking</span>
-				
-			</a>
-		</li>
-	</ul>
+<body class="list" id="top">
+    <header class="header">
+    <nav class="header-nav" aria-label="Main navigation">
+        <div class="logo">
+            <a href="https://www.errush.org/" accesskey="h" title="Erlend Rushfeldt - Blog (Alt + H)">Erlend Rushfeldt - Blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.errush.org/blogposts/" title="Articles">
+                    <span>Articles</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/tags/" title="Topics">
+                    <span>Topics</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/about/" title="About me">
+                    <span>About me</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/speaking/" title="Public Speaking">
+                    <span>Public Speaking</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+</header>
+<main class="main"> 
+<header class="page-header">
+  <h1>
+    Azure
+  </h1>
+</header>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <img loading="lazy" src="https://www.errush.org/img/appserviceplan.png" width="219" height="219" alt="">
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">New App Service Plan v4 SKUs go GA
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>In the early days of September 2025, Microsoft announced the general availability for their new v4 SKU family of the Azure App Service Plans. The new plan are based on the new v6 VMs that came GA earlier this year. The SKUs utilize new and better hardware that give big performance benefits. These new SKUs might help you realize some cost savings along the way.
+Like the previous generation of App Serivce Plans (v3), there are both general purpose and memory optimized SKUs. This gives the flexability to get a better right-sizing for your applications needs. The difference now, is that with the new underlying hardware, you will get a lower cost to performance. So, even though the cost is the same per core, you will get a better performance for those cores. This will highly likely result in the possiblity to down-size some plans to a lower SKU tier. For example, from a P3v3 to a P2v4.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-09-25T14:20:10+02:00'>25-09-2025</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to New App Service Plan v4 SKUs go GA" href="https://www.errush.org/blogposts/new-asp-v4-ga/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <picture>
+            <source type="image/webp" sizes="(min-width: 768px) 720px, 100vw"
+                srcset='/legacy-img/springclean25thumbnail_hu_8101bbcdd9dc8f4a.webp 360w, /legacy-img/springclean25thumbnail_hu_a7b49cba093c7e13.webp 480w, /legacy-img/springclean25thumbnail_hu_a0281b2482b702e4.webp 720w, /legacy-img/springclean25thumbnail_hu_1f33d9c97236cdcb.webp 1080w, /legacy-img/springclean25thumbnail_hu_22bc2c1b3a2e45f9.webp 1500w, /legacy-img/springclean25thumbnail_hu_f5a896196eb9062d.webp 2500w'>
+            <img loading="lazy"
+                src="https://www.errush.org/img/springclean25thumbnail.png"
+                width="2500" height="1400"
+                alt="">
+            </picture>
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Cost Optimizing Azure Monitor
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Insight into your platform can be of huge benefit to both operations, developers and the security team, but logging to much can result in high costs. How can you optimize logging and monitoring to pay for only what you need. There are several ways to save on logging and some patterns and anti-patterns to be aware of to not overspend on logging. Let’s look at that now.
+Before we start, I would like to thank Thomas Thornton and Joe Carlyle who are once again hosting the Azure Spring Clean! And don’t forget to check out the other amazing contributions to the community event over at the Azure Spring clean website.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2025-03-03T10:30:21+01:00'>03-03-2025</span>&nbsp;·&nbsp;<span>11 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Cost Optimizing Azure Monitor" href="https://www.errush.org/blogposts/cost-optimizing-azure-monitor/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <picture>
+            <source type="image/webp" sizes="(min-width: 768px) 720px, 100vw"
+                srcset='/legacy-img/springclean24thumbnail_hu_498ef83749e8fd70.webp 360w, /legacy-img/springclean24thumbnail_hu_69ac75483f517ba6.webp 480w, /legacy-img/springclean24thumbnail_hu_e6830fd09a17bca6.webp 720w, /legacy-img/springclean24thumbnail_hu_e8bb0105c4554bd4.webp 1080w, /legacy-img/springclean24thumbnail_hu_8917356344ff8ced.webp 1500w, /legacy-img/springclean24thumbnail_hu_ea82c287ea564f48.webp 2545w'>
+            <img loading="lazy"
+                src="https://www.errush.org/img/springclean24thumbnail.jpg"
+                width="2545" height="1429"
+                alt="">
+            </picture>
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Log Analytics Agent deprecation - Prepare for the end
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>On the 31st of August 2024, Microsoft will deprecate the Log Analytics VM Agent. This change has been announced years ago, but still many are not prepared. How can you assess your environment and migrate to the Azure Monitor Agent before the agent will stop working. In this 2 part blog service, we will look at how you can find and migrate away from the Log Analytics Agent before the VM extension gets deprecated. In part 1 we will start by finding the affected VMs we will need to migrate.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2024-03-06T18:27:58+01:00'>06-03-2024</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Log Analytics Agent deprecation - Prepare for the end" href="https://www.errush.org/blogposts/log-analytics-agent-deprecation/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <picture>
+            <source type="image/webp" sizes="(min-width: 768px) 720px, 100vw"
+                srcset='/legacy-img/festive-thumbnail23_hu_f2155d30141c7c47.webp 360w, /legacy-img/festive-thumbnail23_hu_4d9f4c6f9c8497fb.webp 480w, /legacy-img/festive-thumbnail23_hu_eab01a2e22316282.webp 720w, /legacy-img/festive-thumbnail23_hu_86106cd0a831ac83.webp 874w'>
+            <img loading="lazy"
+                src="https://www.errush.org/img/festive-thumbnail23.png"
+                width="874" height="620"
+                alt="">
+            </picture>
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Santa´s Magic Cost Management Automation
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>This blogpost is posted in correlation with the Festive Tech Calendar. Festive Tech Calendar is a community event that goes on through the whole of December. The event is raising donations for the Raspberry PI Foundation. The Raspberry PI Foundation is a charity that help children learn to code. Please checkout the Just Giving page and the Festive Tech Calendar.
+Santa’s workshop has changed immensely the last 10 years. With kids wanting iPhones, PlayStations or the newest Fortnite battle pass. To adopt to this, half of the elves now work as developers from home, writing code for new cool games and digital toys. In the year 2023, AI is on the rise and Santa wants to capitalize on the hype and produce new cool toys using AI. To innovate new toys, the elves has gotten their own Azure Sandbox subscriptions to play around with the new services.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2023-12-05T00:00:00+01:00'>05-12-2023</span>&nbsp;·&nbsp;<span>7 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Santa´s Magic Cost Management Automation" href="https://www.errush.org/blogposts/santas-magic-cost-management-automation/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <picture>
+            <source type="image/webp" sizes="(min-width: 768px) 720px, 100vw"
+                srcset='/legacy-img/Azure_rectangular_logo_hu_67f69c0bd5459a26.webp 360w, /legacy-img/Azure_rectangular_logo_hu_7a49239612a39d22.webp 480w, /legacy-img/Azure_rectangular_logo_hu_71c947f610784982.webp 720w, /legacy-img/Azure_rectangular_logo_hu_6addc3b8f9e15ab6.webp 1080w, /legacy-img/Azure_rectangular_logo_hu_a49f1507092aedb0.webp 1500w, /legacy-img/Azure_rectangular_logo_hu_fffeb83901b07529.webp 3508w'>
+            <img loading="lazy"
+                src="https://www.errush.org/img/Azure_rectangular_logo.jpg"
+                width="3508" height="2481"
+                alt="">
+            </picture>
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Automate common cost optimizations
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Most of the common Azure cost optimizations are quick-fixes. These could include Public IPs that have been forgotten, VM Snapshots that have been lying around for too long or VMs that are stopped, but not deallocated. To have good cost hygiene in your environment, you could automate this using Azure Automation. In this article, I will show you how to automate common cost optimizations. Please check out Azure Back to School for more good content from the Azure Community
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2023-09-02T10:49:59+02:00'>02-09-2023</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Automate common cost optimizations" href="https://www.errush.org/blogposts/azurebacktoschool23/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <picture>
+            <source type="image/webp" sizes="(min-width: 768px) 720px, 100vw"
+                srcset='/legacy-img/pandafindingcosts_hu_b994b6547d9d628d.webp 360w, /legacy-img/pandafindingcosts_hu_daa9aacf5574d25f.webp 480w, /legacy-img/pandafindingcosts_hu_5f9a3830c5df4ea0.webp 720w, /legacy-img/pandafindingcosts_hu_e8253a986914b861.webp 1024w'>
+            <img loading="lazy"
+                src="https://www.errush.org/img/pandafindingcosts.png"
+                width="1024" height="1024"
+                alt="">
+            </picture>
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Cost Optmization in the Wild
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Code snippets from the Cost Optimization in the Wild presentation, covering Azure Resource Graph and cloud cost optimization.</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2023-06-12T22:27:19+02:00'>12-06-2023</span>&nbsp;·&nbsp;<span>2 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Cost Optmization in the Wild" href="https://www.errush.org/blogposts/cost-optmization-in-the-wild/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <img loading="lazy" src="https://www.errush.org/img/springcleanthumbnail.png" alt="">
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Reduce your Azure cost by finding unused resources
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>In Microsoft’s Well-Architected Framework there is a pillar for Cost Optimization. Some of the principals for optimizing cost are to continuously look for and clean up orphaned resources like disks and public IPs. In this blog I will show you some KQL queries that will help you find these resources and considerations you should take before cleaning them up. You can then use these queries in an Azure Workbook or dashboard to continuously review your environment. Before I start, I would like to thank Thomas Thornton and Joe Carlyle for organizing the Azure Spring Clean. Please go check out the awesome content that other people in the community have created for the event!
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2023-03-15T10:00:00+01:00'>15-03-2023</span>&nbsp;·&nbsp;<span>6 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Reduce your Azure cost by finding unused resources" href="https://www.errush.org/blogposts/finding-orphaned-resources/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <picture>
+            <source type="image/webp" sizes="(min-width: 768px) 720px, 100vw"
+                srcset='/legacy-img/festive-thumbnail_hu_3907778377b3f9c0.webp 360w, /legacy-img/festive-thumbnail_hu_46d1b65b0602eb4e.webp 480w, /legacy-img/festive-thumbnail_hu_3ca2c45ddf1531a3.webp 720w, /legacy-img/festive-thumbnail_hu_2cc6ec9834c9475.webp 1080w, /legacy-img/festive-thumbnail_hu_ea86ce3179416eb8.webp 1500w, /legacy-img/festive-thumbnail_hu_a1467947fdd46a11.webp 1920w'>
+            <img loading="lazy"
+                src="https://www.errush.org/img/festive-thumbnail.png"
+                width="1920" height="1080"
+                alt="">
+            </picture>
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Help Santa Secure His Naughty List
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Even on the North Pole they must adopt new technologies, and Santa has started using Bicep to deploy his list of this year’s presents. Last year, Santa got a huge fine from the North pole Data Protection Authority after he committed the full naughty list into source control in a public repository. This year, Santa needs help with securing his secrets in Bicep templates during deployments!
+Before I start the blogpost, I want to give a shoutout to the organizers of the Festive Tech Calendar for the amazing work they do! This year’s Festive Tech Calendar are raising money for the charity Missing people. A charity that helps find and reconnect missing persons with their loved ones. If you want to help in the fundraising, you can go to this website and donate. Thank you!
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2022-12-23T00:00:00+01:00'>23-12-2022</span>&nbsp;·&nbsp;<span>4 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Help Santa Secure His Naughty List" href="https://www.errush.org/blogposts/help-santa-secure-his-naughtylist/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <picture>
+            <source type="image/webp" sizes="(min-width: 768px) 720px, 100vw"
+                srcset='/legacy-img/runcommand-thumbnail_hu_bcb41360cca1366.webp 360w, /legacy-img/runcommand-thumbnail_hu_92fc2d0ec3bd6d8c.webp 480w, /legacy-img/runcommand-thumbnail_hu_bdba16d90dfb6dd0.webp 720w, /legacy-img/runcommand-thumbnail_hu_62c4de8a87c8cd97.webp 1080w, /legacy-img/runcommand-thumbnail_hu_b7e7dad7cf760d0b.webp 1500w, /legacy-img/runcommand-thumbnail_hu_56865326ca920f68.webp 3000w'>
+            <img loading="lazy"
+                src="https://www.errush.org/img/runcommand-thumbnail.PNG"
+                width="3000" height="845"
+                alt="">
+            </picture>
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Run scripts on VMs after deployment with Bicep
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Bicep is an IaC-language which is created by Microsoft for Azure. Therefore, it does not have capabilities to do configuration management of Virtual machines directly. There are however ways to do some level of desired state configuration (DSC) on OS-level of Virtual machines using another Azure service. This service is Run Commands! Note that there is other services like Azure Automation and Azure Automanage that do DSC, but this blogpost is about Run Commands.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2022-08-04T12:34:42+02:00'>04-08-2022</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Run scripts on VMs after deployment with Bicep" href="https://www.errush.org/blogposts/deploymentscripts-in-bicep/"></a>
+</article>
+
+<article class="post-entry tag-entry"> 
+<figure class="entry-cover">
+            <img loading="lazy" src="https://www.errush.org/img/policy.PNG" width="1117" height="1010" alt="">
+</figure>
+  <header class="entry-header">
+    <h2 class="entry-hint-parent">Query Azure Policy Compliance results using KQL
+    </h2>
+  </header>
+  <div class="entry-content">
+    <p>Last blogpost I showed you an Azure Policy that checked for a SQL server firewall rule. The results would be a compliance view in Azure Policy. After the blogpost, me and Dennes Torres had a chat about the results you get in the compliance view. The problem: you don’t get the resource ID or resource name for the SQL server with the setting on. This isn’t really a problem if you have only one not-compliant resource, but if you have several, it becomes tedious.
+...</p>
+  </div>
+  <footer class="entry-footer">
+
+<span title='2022-05-20T17:48:39+02:00'>20-05-2022</span>&nbsp;·&nbsp;<span>3 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span></footer>
+  <a class="entry-link" aria-label="post link to Query Azure Policy Compliance results using KQL" href="https://www.errush.org/blogposts/query-azure-policy-compliance/"></a>
+</article>
+<footer class="page-footer">
+  <nav class="pagination">
+    <a class="next" href="https://www.errush.org/categories/azure/page/2/">Next&nbsp;&nbsp;»
+    </a>
+  </nav>
+</footer>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.errush.org/">Erlend Rushfeldt - Blog</a></span> · 
+
+    
+
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
+</footer>
+<nav aria-label="Page actions">
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
 </nav>
 
-	</div>
-</header>
-		<div class="wrapper flex">
-			<div class="primary">
-			
-<main class="main list" role="main">
-	<header class="main__header">
-		<h1 class="main__title">Azure</h1>
-	</header><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/new-asp-v4-ga/">
-		<img class="thumbnail__image" src="/img/appserviceplan.png" alt="New App Service Plan v4 SKUs go GA">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/new-asp-v4-ga/" rel="bookmark">
-			New App Service Plan v4 SKUs go GA
-			</a>
-		</h2>
-		<p class="list__lead post__lead">Microsoft releases new App Service Plan SKU Family.</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2025-09-25T14:20:10&#43;02:00">25-09-2025</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>In the early days of September 2025, Microsoft announced the general availability for their new v4 SKU family of the Azure App Service Plans. The new plan are based on the new v6 VMs that came GA earlier this year. The SKUs utilize new and better hardware that give big performance benefits. These new SKUs might help you realize some cost savings along the way.</p>
-<p>Like the previous generation of App Serivce Plans (v3), there are both general purpose and memory optimized SKUs. This gives the flexability to get a better right-sizing for your applications needs. The difference now, is that with the new underlying hardware, you will get a lower cost to performance. So, even though the cost is the same per core, you will get a better performance for those cores. This will highly likely result in the possiblity to down-size some plans to a lower SKU tier. For example, from a P3v3 to a P2v4.</p>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/cost-optimizing-azure-monitor/">
-		<img class="thumbnail__image" src="/img/springclean25thumbnail.png" alt="Cost Optimizing Azure Monitor">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/cost-optimizing-azure-monitor/" rel="bookmark">
-			Cost Optimizing Azure Monitor
-			</a>
-		</h2>
-		<p class="list__lead post__lead">Blogpost about cost optimizing Log Analytics monitoring for Azure Spring Clean 2025.</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2025-03-03T10:30:21&#43;01:00">03-03-2025</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>Insight into your platform can be of huge benefit to both operations, developers and the security team, but logging to much can result in high costs. How can you optimize logging and monitoring to pay for only what you need. There are several ways to save on logging and some patterns and anti-patterns to be aware of to not overspend on logging. Let&rsquo;s look at that now.</p>
-<p>Before we start, I would like to thank Thomas Thornton and Joe Carlyle who are once again hosting the Azure Spring Clean! And don&rsquo;t forget to check out the other amazing contributions to the community event over at the <a href="https://azurespringclean.com/">Azure Spring clean website.</a></p>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/log-analytics-agent-deprecation/">
-		<img class="thumbnail__image" src="/img/springclean24thumbnail.jpg" alt="Log Analytics Agent deprecation - Prepare for the end">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/log-analytics-agent-deprecation/" rel="bookmark">
-			Log Analytics Agent deprecation - Prepare for the end
-			</a>
-		</h2>
-		<p class="list__lead post__lead">Blogpost about the deprecation of the Log Analytics VM agent for Azure Spring Clean 2024</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2024-03-06T18:27:58&#43;01:00">06-03-2024</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>On the 31st of August 2024, Microsoft will deprecate the Log Analytics VM Agent. This change has been announced years ago, but still many are not prepared. How can you assess your environment and migrate to the Azure Monitor Agent before the agent will stop working. In this 2 part blog service, we will look at how you can find and migrate away from the Log Analytics Agent before the VM extension gets deprecated. In part 1 we will start by finding the affected VMs we will need to migrate.</p>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/santas-magic-cost-management-automation/">
-		<img class="thumbnail__image" src="/img/festive-thumbnail23.png" alt="Santa´s Magic Cost Management Automation">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/santas-magic-cost-management-automation/" rel="bookmark">
-			Santa´s Magic Cost Management Automation
-			</a>
-		</h2>
-		<p class="list__lead post__lead">My contribution for Festive Tech Calendar 2023</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2023-12-05T00:00:00&#43;01:00">05-12-2023</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>This blogpost is posted in correlation with the Festive Tech Calendar. Festive Tech Calendar is a community event that goes on through the whole of December. The event is raising donations for the Raspberry PI Foundation. The Raspberry PI Foundation is a charity that help children learn to code. Please checkout the <a href="https://www.justgiving.com/page/festive-tech-calendar-2023">Just Giving page</a> and the <a href="https://festivetechcalendar.com/">Festive Tech Calendar</a>.</p>
-<p>Santa&rsquo;s workshop has changed immensely the last 10 years. With kids wanting iPhones, PlayStations or the newest Fortnite battle pass. To adopt to this, half of the elves now work as developers from home, writing code for new cool games and digital toys. In the year 2023, AI is on the rise and Santa wants to capitalize on the hype and produce new cool toys using AI. To innovate new toys, the elves has gotten their own Azure Sandbox subscriptions to play around with the new services.</p>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/azurebacktoschool23/">
-		<img class="thumbnail__image" src="/img/Azure_rectangular_logo.jpg" alt="Automate common cost optimizations">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/azurebacktoschool23/" rel="bookmark">
-			Automate common cost optimizations
-			</a>
-		</h2>
-		<p class="list__lead post__lead">Blog post for Azure back to school 2023</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2023-09-02T10:49:59&#43;02:00">02-09-2023</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>Most of the common Azure cost optimizations are quick-fixes. These could include Public IPs that have been forgotten, VM Snapshots that have been lying around for too long or VMs that are stopped, but not deallocated. To have good cost hygiene in your environment, you could automate this using Azure Automation. In this article, I will show you how to automate common cost optimizations. Please check out <a href="https://azurebacktoschool.github.io/">Azure Back to School</a> for more good content from the Azure Community</p>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/cost-optmization-in-the-wild/">
-		<img class="thumbnail__image" src="/img/pandafindingcosts.png" alt="Cost Optmization in the Wild">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/cost-optmization-in-the-wild/" rel="bookmark">
-			Cost Optmization in the Wild
-			</a>
-		</h2>
-		<p class="list__lead post__lead">A collection of code used in presentation of Cloud Optimization in the wild</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2023-06-12T22:27:19&#43;02:00">12-06-2023</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>Here is a collection of snippets of code used in the &ldquo;Cost Optimization in the wild! - Experiences from reducing costs&rdquo; presentation.
-If you are missing any snippets of code used in a demo, or if you have any other question, feel free to message me on Twitter or LinkedIn.</p>
-<ol>
-<li><a href="#orphanedDisks">Orphaned disks</a></li>
-<li><a href="#oldsnapshots">Old Snapshots</a></li>
-<li><a href="#balancers">App Gateways and Load Balancers</a></li>
-<li><a href="#storagev1">Storage v1</a></li>
-<li><a href="#appservices">App Service Plans</a></li>
-</ol>
-<h2 id="orphaneddisks">Orphaned disks</h2>
-<h3 id="kql-to-find-disks">KQL to find disks</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-SQL" data-lang="SQL"><span style="display:flex;"><span>resources
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> <span style="color:#66d9ef">where</span> <span style="color:#66d9ef">type</span> <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;microsoft.compute/disks&#34;</span> <span style="color:#66d9ef">and</span> properties.managedBy <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> <span style="color:#66d9ef">where</span> <span style="color:#66d9ef">not</span>(name endswith <span style="color:#e6db74">&#34;-ASRReplica&#34;</span> <span style="color:#66d9ef">or</span> name startswith <span style="color:#e6db74">&#34;ms-asr-&#34;</span> <span style="color:#66d9ef">or</span> name startswith <span style="color:#e6db74">&#34;asrseeddisk-&#34;</span>)
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> project name,<span style="color:#66d9ef">location</span>,resourceGroup,subscriptionId,DiskSku<span style="color:#f92672">=</span>sku.tier,DiskSize<span style="color:#f92672">=</span>properties.diskSizeGB
-</span></span></code></pre></div><h2 id="oldsnapshots">Old Snapshots</h2>
-<h3 id="kql-to-find-old-snapshots">KQL to find Old Snapshots</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-SQL" data-lang="SQL"><span style="display:flex;"><span>resources
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> <span style="color:#66d9ef">where</span> <span style="color:#66d9ef">type</span> <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;microsoft.compute/snapshots&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> <span style="color:#66d9ef">where</span> properties.timeCreated <span style="color:#f92672">&lt;=</span> ago(<span style="color:#ae81ff">60</span>d)
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> project name,<span style="color:#66d9ef">location</span>,resourceGroup,subscriptionId,diskSizeGB<span style="color:#f92672">=</span>properties.diskSizeGB,SKU<span style="color:#f92672">=</span>sku.name,Timecreated<span style="color:#f92672">=</span>properties.timeCreated
-</span></span></code></pre></div><h3 id="logic-app-to-notify-about-old-snapshots">Logic app to notify about Old snapshots</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;definition&#34;</span>: {
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;$schema&#34;</span>: <span style="color:#e6db74">&#34;https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;actions&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;HTTP_2&#34;</span>: {
-</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;inputs&#34;</span>: {
-</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;authentication&#34;</span>: {
-</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;ManagedServiceIdentity&#34;</span>
-</span></span><span style="display:flex;"><span>                    },
-</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;body&#34;</span>: {
-</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;query&#34;</span>: <span style="color:#e6db74">&#34;resources | where type == &#39;microsoft.compute/snapshots&#39; | where properties.timeCreated &gt;= ago(60d) | project name,location,resourceGroup,subscriptionId,diskSizeGB=properties.diskSizeGB,SKU=sku.name,Timecreated=properties.timeCreated&#34;</span>
-</span></span><span style="display:flex;"><span>                    },
-</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;headers&#34;</span>: {
-</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;Content-Type&#34;</span>: <span style="color:#e6db74">&#34;application/json&#34;</span>
-</span></span><span style="display:flex;"><span>                    },
-</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;method&#34;</span>: <span style="color:#e6db74">&#34;POST&#34;</span>,
-</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;queries&#34;</span>: {
-</span></span><span style="display:flex;"><span>                        <span style="color:#f92672">&#34;api-version&#34;</span>: <span style="color:#e6db74">&#34;2021-03-01&#34;</span>
-</span></span><span style="display:flex;"><span>                    },
-</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;uri&#34;</span>: <span style="color:#e6db74">&#34;https://management.azure.com/providers/Microsoft.ResourceGraph/resources&#34;</span>
-</span></span><span style="display:flex;"><span>                },
-</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;runAfter&#34;</span>: {},
-</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;Http&#34;</span>
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>        },
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;contentVersion&#34;</span>: <span style="color:#e6db74">&#34;1.0.0.0&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;outputs&#34;</span>: {},
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;parameters&#34;</span>: {},
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;triggers&#34;</span>: {
-</span></span><span style="display:flex;"><span>            <span style="color:#f92672">&#34;Recurrence&#34;</span>: {
-</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;evaluatedRecurrence&#34;</span>: {
-</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;frequency&#34;</span>: <span style="color:#e6db74">&#34;Week&#34;</span>,
-</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;interval&#34;</span>: <span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>                },
-</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;recurrence&#34;</span>: {
-</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;frequency&#34;</span>: <span style="color:#e6db74">&#34;Week&#34;</span>,
-</span></span><span style="display:flex;"><span>                    <span style="color:#f92672">&#34;interval&#34;</span>: <span style="color:#ae81ff">1</span>
-</span></span><span style="display:flex;"><span>                },
-</span></span><span style="display:flex;"><span>                <span style="color:#f92672">&#34;type&#34;</span>: <span style="color:#e6db74">&#34;Recurrence&#34;</span>
-</span></span><span style="display:flex;"><span>            }
-</span></span><span style="display:flex;"><span>        }
-</span></span><span style="display:flex;"><span>    },
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;parameters&#34;</span>: {}
-</span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><h2 id="balancers">Load Balancers and App GW</h2>
-<h3 id="kql-to-find-app-gateways-without-backend-pools">KQL to find App Gateways without backend pools</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-SQL" data-lang="SQL"><span style="display:flex;"><span>resources
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> <span style="color:#66d9ef">where</span> <span style="color:#66d9ef">type</span> <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;microsoft.network/applicationgateways&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> extend backendpool<span style="color:#f92672">=</span>parse_json(properties.backendAddressPools)
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> mv<span style="color:#f92672">-</span>expand backendpool
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> <span style="color:#66d9ef">where</span> backendpool.[<span style="color:#e6db74">&#39;properties.backendAddresses&#39;</span>] <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> project name,<span style="color:#66d9ef">location</span>,resourceGroup,subscriptionId,sku<span style="color:#f92672">=</span>properties.sku.name
-</span></span></code></pre></div><h3 id="kql-to-find-load-balancers-without-backend-pools">KQL to find Load Balancers without backend pools</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-SQL" data-lang="SQL"><span style="display:flex;"><span>resources
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> <span style="color:#66d9ef">where</span> <span style="color:#66d9ef">type</span> <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;microsoft.network/loadbalancers&#34;</span> <span style="color:#66d9ef">and</span>  properties.backendAddressPools <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;[]&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> extend pipId<span style="color:#f92672">=</span>parse_json(properties.frontendIPConfigurations[<span style="color:#ae81ff">0</span>].properties.publicIPAddress.id)
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> project name,<span style="color:#66d9ef">location</span>,resourceGroup,subscriptionId,sku<span style="color:#f92672">=</span>sku.name,pipId
-</span></span></code></pre></div><h2 id="storagev1">Storage v1</h2>
-<h3 id="kql-to-find-storage-accounts-with-storage-v1">KQL to find Storage accounts with storage v1</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-SQL" data-lang="SQL"><span style="display:flex;"><span>resources
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> <span style="color:#66d9ef">where</span> <span style="color:#66d9ef">type</span> <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;microsoft.storage/storageaccounts&#34;</span> <span style="color:#66d9ef">and</span> [<span style="color:#e6db74">&#39;kind&#39;</span>] <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;Storage&#34;</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> project name,<span style="color:#66d9ef">location</span>,resourceGroup,subscriptionId,kind
-</span></span></code></pre></div><h3 id="azure-policy-to-block-storage-v1">Azure Policy to block storage v1</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span><span style="color:#e6db74">&#34;policyRule&#34;</span><span style="color:#960050;background-color:#1e0010">:</span> {
-</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;if&#34;</span>: {
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;allOf&#34;</span>: [
-</span></span><span style="display:flex;"><span>      {
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;field&#34;</span>: <span style="color:#e6db74">&#34;type&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;equals&#34;</span>: <span style="color:#e6db74">&#34;Microsoft.Storage/storageAccounts&#34;</span>
-</span></span><span style="display:flex;"><span>      },
-</span></span><span style="display:flex;"><span>      {
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;field&#34;</span>: <span style="color:#e6db74">&#34;kind&#34;</span>,
-</span></span><span style="display:flex;"><span>        <span style="color:#f92672">&#34;equals&#34;</span>: <span style="color:#e6db74">&#34;Storage&#34;</span>
-</span></span><span style="display:flex;"><span>      }
-</span></span><span style="display:flex;"><span>    ]
-</span></span><span style="display:flex;"><span>  },
-</span></span><span style="display:flex;"><span>  <span style="color:#f92672">&#34;then&#34;</span>: {
-</span></span><span style="display:flex;"><span>    <span style="color:#f92672">&#34;effect&#34;</span>: <span style="color:#e6db74">&#34;deny&#34;</span>
-</span></span><span style="display:flex;"><span>  }
-</span></span><span style="display:flex;"><span>}
-</span></span></code></pre></div><h2 id="appservices">App service plans</h2>
-<h3 id="kql-to-find-app-service-plans-without-apps">KQL to find App Service Plans without apps</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-SQL" data-lang="SQL"><span style="display:flex;"><span>resources
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> <span style="color:#66d9ef">where</span> <span style="color:#66d9ef">type</span> <span style="color:#f92672">==</span> <span style="color:#e6db74">&#34;microsoft.web/serverfarms&#34;</span> <span style="color:#66d9ef">and</span> properties.kind <span style="color:#f92672">!=</span> <span style="color:#e6db74">&#34;functionapp&#34;</span> <span style="color:#66d9ef">and</span> properties.numberOfSites <span style="color:#f92672">==</span> <span style="color:#ae81ff">0</span>
-</span></span><span style="display:flex;"><span><span style="color:#f92672">|</span> project name,resourceGroup,<span style="color:#66d9ef">location</span>,subscriptionId,SKU<span style="color:#f92672">=</span>sku.name,kind
-</span></span></code></pre></div><h3 id="powershell-to-find-stopped-web-apps">PowerShell to find stopped web apps</h3>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-Powershell" data-lang="Powershell"><span style="display:flex;"><span>$stoppedWAs = Get-AzWebApp | Where-Object {($_.State <span style="color:#f92672">-EQ</span> <span style="color:#e6db74">&#34;Stopped&#34;</span>) <span style="color:#f92672">-and</span> ($_.Kind <span style="color:#f92672">-ne</span> <span style="color:#e6db74">&#34;functionapp&#34;</span>)}
-</span></span><span style="display:flex;"><span>
-</span></span><span style="display:flex;"><span><span style="color:#66d9ef">foreach</span>($stoppedWA <span style="color:#66d9ef">in</span> $stoppedWAs) {
-</span></span><span style="display:flex;"><span>    $stoppedWAASP = Get-azappserviceplan | Where-Object Id <span style="color:#f92672">-EQ</span> $stoppedWA.ServerFarmId
-</span></span><span style="display:flex;"><span>  }
-</span></span></code></pre></div>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/finding-orphaned-resources/">
-		<img class="thumbnail__image" src="/img/springcleanthumbnail.png" alt="Reduce your Azure cost by finding unused resources">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/finding-orphaned-resources/" rel="bookmark">
-			Reduce your Azure cost by finding unused resources
-			</a>
-		</h2>
-		<p class="list__lead post__lead">As a contribution for Azure Spring Clean, I wrote a blogpost about how to use KQL to find orphaned resources to help reduce your cloud waste.</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2023-03-15T10:00:00&#43;01:00">15-03-2023</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>In Microsoft&rsquo;s Well-Architected Framework there is a pillar for Cost Optimization. Some of the principals for optimizing cost are to continuously look for and clean up orphaned resources like disks and public IPs. In this blog I will show you some KQL queries that will help you find these resources and considerations you should take before cleaning them up. You can then use these queries in an Azure Workbook or dashboard to continuously review your environment. Before I start, I would like to thank <a href="https://twitter.com/tamstar1234">Thomas Thornton</a> and <a href="https://twitter.com/wedoAzure">Joe Carlyle</a> for organizing the <a href="https://www.azurespringclean.com/">Azure Spring Clean</a>. Please go check out the awesome content that other people in the community have created for the event!</p>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/help-santa-secure-his-naughtylist/">
-		<img class="thumbnail__image" src="/img/festive-thumbnail.png" alt="Help Santa Secure His Naughty List">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/help-santa-secure-his-naughtylist/" rel="bookmark">
-			Help Santa Secure His Naughty List
-			</a>
-		</h2>
-		<p class="list__lead post__lead">This year I am a part of the Festive Tech Calendar and this blogpost is about securing secrets in Bicep deployments, with a festive twist.</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2022-12-23T00:00:00&#43;01:00">23-12-2022</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>Even on the North Pole they must adopt new technologies, and Santa has started using Bicep to deploy his list of this year&rsquo;s presents. Last year, Santa got a huge fine from the North pole Data Protection Authority after he committed the full naughty list into source control in a public repository. This year, Santa needs help with securing his secrets in Bicep templates during deployments!</p>
-<p>Before I start the blogpost, I want to give a shoutout to the organizers of the Festive Tech Calendar for the amazing work they do! This year&rsquo;s Festive Tech Calendar are raising money for the charity <a href="https://www.missingpeople.org.uk/">Missing people</a>. A charity that helps find and reconnect missing persons with their loved ones. If you want to help in the fundraising, you can go to this <a href="https://www.justgiving.com/fundraising/festivetechcalendar2022">website</a> and donate. Thank you!</p>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/deploymentscripts-in-bicep/">
-		<img class="thumbnail__image" src="/img/runcommand-thumbnail.PNG" alt="Run scripts on VMs after deployment with Bicep">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/deploymentscripts-in-bicep/" rel="bookmark">
-			Run scripts on VMs after deployment with Bicep
-			</a>
-		</h2>
-		<p class="list__lead post__lead">Do configuration management on your VMs in Azure with post-deployment scripts using Run Commands and Bicep.</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2022-08-04T12:34:42&#43;02:00">04-08-2022</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>Bicep is an IaC-language which is created by Microsoft for Azure. Therefore, it does not have capabilities to do configuration management of Virtual machines directly. There are however ways to do some level of desired state configuration (DSC) on OS-level of Virtual machines using another Azure service. This service is Run Commands! <strong>Note</strong> that there is other services like <a href="https://docs.microsoft.com/nb-no/azure/automation/automation-dsc-overview">Azure Automation</a> and <a href="https://docs.microsoft.com/nb-no/azure/automanage/automanage-virtual-machines#participating-services">Azure Automanage</a> that do DSC, but this blogpost is about Run Commands.</p>
-	</div>
-</article><article class="list__item post">
-	
-	<figure class="list__thumbnail thumbnail">
-		<a class="thumbnail__link" href="/blogposts/query-azure-policy-compliance/">
-		<img class="thumbnail__image" src="/img/policy.PNG" alt="Query Azure Policy Compliance results using KQL">
-		</a>
-	</figure>
-	<header class="list__header">
-		<h2 class="list__title post__title">
-			<a href="/blogposts/query-azure-policy-compliance/" rel="bookmark">
-			Query Azure Policy Compliance results using KQL
-			</a>
-		</h2>
-		<p class="list__lead post__lead">How do you get more information about your Azure policy compliance?</p>
-		<div class="list__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2022-05-20T17:48:39&#43;02:00">20-05-2022</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-	</header>
-	<div class="content list__excerpt post__content clearfix">
-		<p>Last blogpost I showed you an Azure Policy that checked for a SQL server firewall rule. The results would be a compliance view in Azure Policy. After the blogpost, me and Dennes Torres had a chat about the results you get in the compliance view. The problem: you don&rsquo;t get the resource ID or resource name for the SQL server with the setting on. This isn&rsquo;t really a problem if you have only one not-compliant resource, but if you have several, it becomes tedious.</p>
-	</div>
-</article>
-</main>
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
 
-<div class="pagination">
-	<span class="pagination__item pagination__item--current">1/2</span>
-	<a class="pagination__item pagination__item--next btn" href="/categories/azure/page/2/">»</a>
-</div>
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
 
-			</div>
-			
-<aside class="sidebar sidebar--left">
-<div class="widget-recent widget">
-	<h4 class="widget__title">Recent Posts</h4>
-	<div class="widget__content">
-		<ul class="widget__list">
-			<li class="widget__item"><a class="widget__link" href="/blogposts/new-asp-v4-ga/">New App Service Plan v4 SKUs go GA</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/cost-optimizing-azure-monitor/">Cost Optimizing Azure Monitor</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/log-analytics-agent-deprecation/">Log Analytics Agent deprecation - Prepare for the end</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/santas-magic-cost-management-automation/">Santa´s Magic Cost Management Automation</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/azurebacktoschool23/">Automate common cost optimizations</a></li>
-		</ul>
-	</div>
-</div>
-<div class="widget-categories widget">
-	<h4 class="widget__title">Categories</h4>
-	<div class="widget__content">
-		<ul class="widget__list">
-			<li class="widget__item">
-				<a class="widget__link" href="/categories/azure/">Azure</a></li>
-		</ul>
-	</div>
-</div>
-<div class="widget-taglist widget">
-	<h4 class="widget__title">Tags</h4>
-	<div class="widget__content">
-		<a class="widget-taglist__link widget__link btn" href="/tags/app-services/" title="App Services">App Services</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/automation/" title="Automation">Automation</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-ad-connect/" title="Azure AD Connect">Azure AD Connect</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-automation/" title="Azure Automation">Azure Automation</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-compute/" title="Azure Compute">Azure Compute</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-firewall/" title="Azure Firewall">Azure Firewall</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-monitor/" title="Azure Monitor">Azure Monitor</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-operations/" title="Azure Operations">Azure Operations</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-paas/" title="Azure PaaS">Azure PaaS</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-policy/" title="Azure Policy">Azure Policy</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-resource-graph/" title="Azure Resource Graph">Azure Resource Graph</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-spring-clean/" title="Azure Spring Clean">Azure Spring Clean</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-sql/" title="Azure SQL">Azure SQL</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-vm/" title="Azure VM">Azure VM</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/bicep/" title="Bicep">Bicep</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/compute/" title="Compute">Compute</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/cost-management/" title="Cost Management">Cost Management</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/cost-optimization/" title="Cost Optimization">Cost Optimization</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/festive-tech-calendar/" title="Festive Tech Calendar">Festive Tech Calendar</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/governance/" title="Governance">Governance</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/iac/" title="IaC">IaC</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/kql/" title="KQL">KQL</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/news/" title="News">News</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/operations/" title="Operations">Operations</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/powershell/" title="PowerShell">PowerShell</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/public-speaking/" title="Public Speaking">Public Speaking</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/security/" title="Security">Security</a>
-	</div>
-</div>
-<div class="widget-social widget">
-	<h4 class="widget-social__title widget__title">Social</h4>
-	<div class="widget-social__content widget__content">
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="Twitter" rel="noopener noreferrer" href="https://twitter.com/@ErlendRushfeldt" target="_blank">
-				<svg class="widget-social__link-icon icon icon-twitter" width="24" height="24" viewBox="0 0 384 312"><path d="m384 36.9c-14.1 6.3-29.3 10.5-45.2 12.4 16.3-9.7 28.8-25.2 34.6-43.6-15.2 9-32.1 15.6-50 19.1-14.4-15.2-34.9-24.8-57.5-24.8-43.5 0-78.8 35.3-78.8 78.8 0 6.2.7 12.2 2 17.9-65.5-3.3-123.5-34.6-162.4-82.3-6.7 11.6-10.6 25.2-10.6 39.6 0 27.3 13.9 51.4 35 65.6-12.9-.4-25.1-4-35.7-9.9v1c0 38.2 27.2 70 63.2 77.2-6.6 1.8-13.6 2.8-20.8 2.8-5.1 0-10-.5-14.8-1.4 10 31.3 39.1 54.1 73.6 54.7-27 21.1-60.9 33.7-97.8 33.7-6.4 0-12.6-.4-18.8-1.1 34.9 22.4 76.3 35.4 120.8 35.4 144.9 0 224.1-120 224.1-224.1 0-3.4-.1-6.8-.2-10.2 15.4-11.1 28.7-25 39.3-40.8z"/></svg>
-				<span>Twitter</span>
-			</a>
-		</div>
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="LinkedIn" rel="noopener noreferrer" href="https://linkedin.com/in/erlend-rushfeldt-b0a92a159" target="_blank">
-				<svg class="widget-social__link-icon icon icon-linkedin" width="24" height="24" viewBox="0 0 352 352"><path d="M0,40v272c0,21.9,18.1,40,40,40h272c21.9,0,40-18.1,40-40V40c0-21.9-18.1-40-40-40H40C18.1,0,0,18.1,0,40z M312,32 c4.6,0,8,3.4,8,8v272c0,4.6-3.4,8-8,8H40c-4.6,0-8-3.4-8-8V40c0-4.6,3.4-8,8-8H312z M59.5,87c0,15.2,12.3,27.5,27.5,27.5 c15.2,0,27.5-12.3,27.5-27.5c0-15.2-12.3-27.5-27.5-27.5C71.8,59.5,59.5,71.8,59.5,87z M187,157h-1v-21h-45v152h47v-75 c0-19.8,3.9-39,28.5-39c24.2,0,24.5,22.4,24.5,40v74h47v-83.5c0-40.9-8.7-72-56.5-72C208.5,132.5,193.3,145.1,187,157z M64,288h47.5 V136H64V288z"/></svg>
-				<span>LinkedIn</span>
-			</a>
-		</div>
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="GitHub" rel="noopener noreferrer" href="https://github.com/Fr3xzy" target="_blank">
-				<svg class="widget-social__link-icon icon icon-github" width="24" height="24" viewBox="0 0 384 374"><path d="m192 0c-106.1 0-192 85.8-192 191.7 0 84.7 55 156.6 131.3 181.9 9.6 1.8 13.1-4.2 13.1-9.2 0-4.6-.2-16.6-.3-32.6-53.4 11.6-64.7-25.7-64.7-25.7-8.7-22.1-21.3-28-21.3-28-17.4-11.9 1.3-11.6 1.3-11.6 19.3 1.4 29.4 19.8 29.4 19.8 17.1 29.3 44.9 20.8 55.9 15.9 1.7-12.4 6.7-20.8 12.2-25.6-42.6-4.8-87.5-21.3-87.5-94.8 0-20.9 7.5-38 19.8-51.4-2-4.9-8.6-24.3 1.9-50.7 0 0 16.1-5.2 52.8 19.7 15.3-4.2 31.7-6.4 48.1-6.5 16.3.1 32.7 2.2 48.1 6.5 36.7-24.8 52.8-19.7 52.8-19.7 10.5 26.4 3.9 45.9 1.9 50.7 12.3 13.4 19.7 30.5 19.7 51.4 0 73.7-44.9 89.9-87.7 94.6 6.9 5.9 13 17.6 13 35.5 0 25.6-.2 46.3-.2 52.6 0 5.1 3.5 11.1 13.2 9.2 76.2-25.5 131.2-97.3 131.2-182 0-105.9-86-191.7-192-191.7z"/></svg>
-				<span>GitHub</span>
-			</a>
-		</div>
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
 
-		
-	</div>
-</div>
-</aside>
-		</div>
-		<footer class="footer">
-	<div class="container footer__container flex">
-		
-		<div class="footer__copyright">
-			&copy; 2025 Erlend Rushfeldt - Blog.
-			<span class="footer__copyright-credits">Generated with <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> and <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a> theme.</span>
-		</div>
-	</div>
-</footer>
-	</div>
-<script async defer src="/js/menu.js"></script>
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
 </body>
+
 </html>

@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Compute on Erlend Rushfeldt - Blog</title>
-    <link>/tags/compute/</link>
+    <link>https://www.errush.org/tags/compute/</link>
     <description>Recent content in Compute on Erlend Rushfeldt - Blog</description>
     <generator>Hugo</generator>
-    <language>en-us</language>
+    <language>en-US</language>
     <lastBuildDate>Fri, 22 Apr 2022 09:53:13 +0200</lastBuildDate>
-    <atom:link href="/tags/compute/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://www.errush.org/tags/compute/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Introduction to Automanage</title>
-      <link>/blogposts/intro-to-automanage/</link>
+      <link>https://www.errush.org/blogposts/intro-to-automanage/</link>
       <pubDate>Fri, 22 Apr 2022 09:53:13 +0200</pubDate>
-      <guid>/blogposts/intro-to-automanage/</guid>
-      <description>&lt;p&gt;What if you could make configuring the supporting services of your VMs so much easier? And without needing to assign and manage several policies. This is where Azure Automanage comes flying in like the savior you always needed!&lt;/p&gt;&#xA;&lt;h2 id=&#34;what-is-automanage&#34;&gt;What is Automanage?&lt;/h2&gt;&#xA;&lt;p&gt;Automanage is as simple as a configuration profile that you apply to your VMs that will automatically configure the services that are best practice for VMs in Azure. For example, Azure Log Analytics and Azure Backup.&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/intro-to-automanage/</guid>
+      <description>An introduction to Azure Automanage and configuring best practices for virtual machines.</description>
     </item>
   </channel>
 </rss>

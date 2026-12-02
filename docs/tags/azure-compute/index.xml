@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Azure Compute on Erlend Rushfeldt - Blog</title>
-    <link>/tags/azure-compute/</link>
+    <link>https://www.errush.org/tags/azure-compute/</link>
     <description>Recent content in Azure Compute on Erlend Rushfeldt - Blog</description>
     <generator>Hugo</generator>
-    <language>en-us</language>
+    <language>en-US</language>
     <lastBuildDate>Wed, 06 Mar 2024 18:27:58 +0100</lastBuildDate>
-    <atom:link href="/tags/azure-compute/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://www.errush.org/tags/azure-compute/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Log Analytics Agent deprecation - Prepare for the end</title>
-      <link>/blogposts/log-analytics-agent-deprecation/</link>
+      <link>https://www.errush.org/blogposts/log-analytics-agent-deprecation/</link>
       <pubDate>Wed, 06 Mar 2024 18:27:58 +0100</pubDate>
-      <guid>/blogposts/log-analytics-agent-deprecation/</guid>
-      <description>&lt;p&gt;On the 31st of August 2024, Microsoft will deprecate the Log Analytics VM Agent. This change has been announced years ago, but still many are not prepared. How can you assess your environment and migrate to the Azure Monitor Agent before the agent will stop working. In this 2 part blog service, we will look at how you can find and migrate away from the Log Analytics Agent before the VM extension gets deprecated. In part 1 we will start by finding the affected VMs we will need to migrate.&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/log-analytics-agent-deprecation/</guid>
+      <description>On the 31st of August 2024, Microsoft will deprecate the Log Analytics VM Agent. This change has been announced years ago, but still many are not prepared. How can you assess your environment and migrate to the Azure Monitor Agent before the agent will stop working. Start cleaning up your environment now and you can relax all summer without stressing about your monitoring!</description>
     </item>
     <item>
       <title>Update management with Azure Automation</title>
-      <link>/blogposts/update-management-with-azureautomation/</link>
+      <link>https://www.errush.org/blogposts/update-management-with-azureautomation/</link>
       <pubDate>Sun, 27 Feb 2022 13:13:44 +0100</pubDate>
-      <guid>/blogposts/update-management-with-azureautomation/</guid>
-      <description>&lt;p&gt;With information security coming into the spotlight of mainstream media after more and more big companies experience millions of dollars in revenue loss due to security breaches and ransomware. Security is becoming, if not already; the field of IT with the most attention at it. Both companies and individuals are tearing apart operating systems and applications alike trying to find and even exploit the vulnerabilities they find. All this have made it even more critical for IT departments to be fast and thorough with patching systems because they are always catching up to the vulnerabilities.&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/update-management-with-azureautomation/</guid>
+      <description>How to keep your Azure VMs up to date with centralized management in Azure</description>
     </item>
     <item>
       <title>Use Run Command to run scripts on your VM</title>
-      <link>/blogposts/run-command/</link>
+      <link>https://www.errush.org/blogposts/run-command/</link>
       <pubDate>Wed, 02 Feb 2022 20:25:52 +0100</pubDate>
-      <guid>/blogposts/run-command/</guid>
-      <description>&lt;p&gt;I started my previous blog by introducing Azure Run Command as a feature to run Powershell and Bash scripts on VMs straight from the Azure Portal. In this blog I&amp;rsquo;m gonna dive deeper into the feature and show a real life example of how to use it.&lt;/p&gt;&#xA;&lt;h2 id=&#34;the-two-versions-of-run-command&#34;&gt;The two versions of Run Command&lt;/h2&gt;&#xA;&lt;p&gt;Something I didn&amp;rsquo;t mention in my last blog is that there are actually two different versions of Run Command. They are action Run Command and Managed Run Command. Action Run Command is the most known version. This is also the feature that you have in the menu for VMs in Azure:&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/run-command/</guid>
+      <description>A deeper dive into the Run Command feature and showing examples on how to utilize it in automation</description>
     </item>
     <item>
       <title>VM operations in Azure without RDP</title>
-      <link>/blogposts/vm-operations-wo-rdp/</link>
+      <link>https://www.errush.org/blogposts/vm-operations-wo-rdp/</link>
       <pubDate>Tue, 11 Jan 2022 10:36:34 +0100</pubDate>
-      <guid>/blogposts/vm-operations-wo-rdp/</guid>
-      <description>&lt;p&gt;The &amp;ldquo;Traditional&amp;rdquo; way to manage servers was to RDP or SSH into them and apply the changes you needed to do. And this was regarded as safe to do (Not by everyone of course) since you usually already were inside the office or datacenter. But when your servers are in another datacenter or even on the other side of the world, what can you do then?&#xA;You can just open up RDP for your IP-address or a whole range of IP-addresses, but it is not recommended.&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/vm-operations-wo-rdp/</guid>
+      <description>Explore ways to manage Azure virtual machines without connecting over Remote Desktop.</description>
     </item>
   </channel>
 </rss>

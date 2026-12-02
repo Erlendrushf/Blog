@@ -1,47 +1,47 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Automation on Erlend Rushfeldt - Blog</title>
-    <link>/tags/automation/</link>
+    <link>https://www.errush.org/tags/automation/</link>
     <description>Recent content in Automation on Erlend Rushfeldt - Blog</description>
     <generator>Hugo</generator>
-    <language>en-us</language>
+    <language>en-US</language>
     <lastBuildDate>Tue, 05 Dec 2023 00:00:00 +0100</lastBuildDate>
-    <atom:link href="/tags/automation/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://www.errush.org/tags/automation/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Santa´s Magic Cost Management Automation</title>
-      <link>/blogposts/santas-magic-cost-management-automation/</link>
+      <link>https://www.errush.org/blogposts/santas-magic-cost-management-automation/</link>
       <pubDate>Tue, 05 Dec 2023 00:00:00 +0100</pubDate>
-      <guid>/blogposts/santas-magic-cost-management-automation/</guid>
-      <description>&lt;p&gt;This blogpost is posted in correlation with the Festive Tech Calendar. Festive Tech Calendar is a community event that goes on through the whole of December. The event is raising donations for the Raspberry PI Foundation. The Raspberry PI Foundation is a charity that help children learn to code. Please checkout the &lt;a href=&#34;https://www.justgiving.com/page/festive-tech-calendar-2023&#34;&gt;Just Giving page&lt;/a&gt; and the &lt;a href=&#34;https://festivetechcalendar.com/&#34;&gt;Festive Tech Calendar&lt;/a&gt;.&lt;/p&gt;&#xA;&lt;p&gt;Santa&amp;rsquo;s workshop has changed immensely the last 10 years. With kids wanting iPhones, PlayStations or the newest Fortnite battle pass. To adopt to this, half of the elves now work as developers from home, writing code for new cool games and digital toys. In the year 2023, AI is on the rise and Santa wants to capitalize on the hype and produce new cool toys using AI. To innovate new toys, the elves has gotten their own Azure Sandbox subscriptions to play around with the new services.&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/santas-magic-cost-management-automation/</guid>
+      <description>A festive walkthrough of automating Azure cost management and budget actions.</description>
     </item>
     <item>
       <title>Automate common cost optimizations</title>
-      <link>/blogposts/azurebacktoschool23/</link>
+      <link>https://www.errush.org/blogposts/azurebacktoschool23/</link>
       <pubDate>Sat, 02 Sep 2023 10:49:59 +0200</pubDate>
-      <guid>/blogposts/azurebacktoschool23/</guid>
-      <description>&lt;p&gt;Most of the common Azure cost optimizations are quick-fixes. These could include Public IPs that have been forgotten, VM Snapshots that have been lying around for too long or VMs that are stopped, but not deallocated. To have good cost hygiene in your environment, you could automate this using Azure Automation. In this article, I will show you how to automate common cost optimizations. Please check out &lt;a href=&#34;https://azurebacktoschool.github.io/&#34;&gt;Azure Back to School&lt;/a&gt; for more good content from the Azure Community&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/azurebacktoschool23/</guid>
+      <description>Post for Azure back to school 2023</description>
     </item>
     <item>
       <title>Help Santa Secure His Naughty List</title>
-      <link>/blogposts/help-santa-secure-his-naughtylist/</link>
+      <link>https://www.errush.org/blogposts/help-santa-secure-his-naughtylist/</link>
       <pubDate>Fri, 23 Dec 2022 00:00:00 +0100</pubDate>
-      <guid>/blogposts/help-santa-secure-his-naughtylist/</guid>
-      <description>&lt;p&gt;Even on the North Pole they must adopt new technologies, and Santa has started using Bicep to deploy his list of this year&amp;rsquo;s presents. Last year, Santa got a huge fine from the North pole Data Protection Authority after he committed the full naughty list into source control in a public repository. This year, Santa needs help with securing his secrets in Bicep templates during deployments!&lt;/p&gt;&#xA;&lt;p&gt;Before I start the blogpost, I want to give a shoutout to the organizers of the Festive Tech Calendar for the amazing work they do! This year&amp;rsquo;s Festive Tech Calendar are raising money for the charity &lt;a href=&#34;https://www.missingpeople.org.uk/&#34;&gt;Missing people&lt;/a&gt;. A charity that helps find and reconnect missing persons with their loved ones. If you want to help in the fundraising, you can go to this &lt;a href=&#34;https://www.justgiving.com/fundraising/festivetechcalendar2022&#34;&gt;website&lt;/a&gt; and donate. Thank you!&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/help-santa-secure-his-naughtylist/</guid>
+      <description>Explore how to protect secrets in Bicep deployments with a festive example.</description>
     </item>
     <item>
       <title>Run scripts on VMs after deployment with Bicep</title>
-      <link>/blogposts/deploymentscripts-in-bicep/</link>
+      <link>https://www.errush.org/blogposts/deploymentscripts-in-bicep/</link>
       <pubDate>Thu, 04 Aug 2022 12:34:42 +0200</pubDate>
-      <guid>/blogposts/deploymentscripts-in-bicep/</guid>
-      <description>&lt;p&gt;Bicep is an IaC-language which is created by Microsoft for Azure. Therefore, it does not have capabilities to do configuration management of Virtual machines directly. There are however ways to do some level of desired state configuration (DSC) on OS-level of Virtual machines using another Azure service. This service is Run Commands! &lt;strong&gt;Note&lt;/strong&gt; that there is other services like &lt;a href=&#34;https://docs.microsoft.com/nb-no/azure/automation/automation-dsc-overview&#34;&gt;Azure Automation&lt;/a&gt; and &lt;a href=&#34;https://docs.microsoft.com/nb-no/azure/automanage/automanage-virtual-machines#participating-services&#34;&gt;Azure Automanage&lt;/a&gt; that do DSC, but this blogpost is about Run Commands.&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/deploymentscripts-in-bicep/</guid>
+      <description>Use Run Command and Bicep to run configuration scripts on Azure virtual machines after deployment.</description>
     </item>
     <item>
       <title>Update management with Azure Automation</title>
-      <link>/blogposts/update-management-with-azureautomation/</link>
+      <link>https://www.errush.org/blogposts/update-management-with-azureautomation/</link>
       <pubDate>Sun, 27 Feb 2022 13:13:44 +0100</pubDate>
-      <guid>/blogposts/update-management-with-azureautomation/</guid>
-      <description>&lt;p&gt;With information security coming into the spotlight of mainstream media after more and more big companies experience millions of dollars in revenue loss due to security breaches and ransomware. Security is becoming, if not already; the field of IT with the most attention at it. Both companies and individuals are tearing apart operating systems and applications alike trying to find and even exploit the vulnerabilities they find. All this have made it even more critical for IT departments to be fast and thorough with patching systems because they are always catching up to the vulnerabilities.&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/update-management-with-azureautomation/</guid>
+      <description>How to keep your Azure VMs up to date with centralized management in Azure</description>
     </item>
   </channel>
 </rss>

@@ -1,19 +1,19 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>App Services on Erlend Rushfeldt - Blog</title>
-    <link>/tags/app-services/</link>
+    <link>https://www.errush.org/tags/app-services/</link>
     <description>Recent content in App Services on Erlend Rushfeldt - Blog</description>
     <generator>Hugo</generator>
-    <language>en-us</language>
+    <language>en-US</language>
     <lastBuildDate>Thu, 25 Sep 2025 14:20:10 +0200</lastBuildDate>
-    <atom:link href="/tags/app-services/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://www.errush.org/tags/app-services/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>New App Service Plan v4 SKUs go GA</title>
-      <link>/blogposts/new-asp-v4-ga/</link>
+      <link>https://www.errush.org/blogposts/new-asp-v4-ga/</link>
       <pubDate>Thu, 25 Sep 2025 14:20:10 +0200</pubDate>
-      <guid>/blogposts/new-asp-v4-ga/</guid>
-      <description>&lt;p&gt;In the early days of September 2025, Microsoft announced the general availability for their new v4 SKU family of the Azure App Service Plans. The new plan are based on the new v6 VMs that came GA earlier this year. The SKUs utilize new and better hardware that give big performance benefits. These new SKUs might help you realize some cost savings along the way.&lt;/p&gt;&#xA;&lt;p&gt;Like the previous generation of App Serivce Plans (v3), there are both general purpose and memory optimized SKUs. This gives the flexability to get a better right-sizing for your applications needs. The difference now, is that with the new underlying hardware, you will get a lower cost to performance. So, even though the cost is the same per core, you will get a better performance for those cores. This will highly likely result in the possiblity to down-size some plans to a lower SKU tier. For example, from a P3v3 to a P2v4.&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/new-asp-v4-ga/</guid>
+      <description>An overview of the generally available App Service Plan v4 SKUs and their capabilities.</description>
     </item>
   </channel>
 </rss>

@@ -1,16 +1,75 @@
 <!DOCTYPE html>
-<html class="no-js" lang="en">
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
-	<title>Use Run Command to run scripts on your VM - Erlend Rushfeldt - Blog</title>
-	<script>(function(d,e){d[e]=d[e].replace("no-js","js");})(document.documentElement,"className");</script>
-	<meta name="description" content="A deeper dive into the Run Command feature and showing examples on how to utilize it in automation">
-		<meta property="og:url" content="/blogposts/run-command/">
+<html lang="en" dir="auto" data-theme="auto">
+
+<head><meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta name="robots" content="index, follow">
+<title>Use Run Command to run scripts on your VM | Erlend Rushfeldt - Blog</title>
+<meta name="keywords" content="Azure Compute, Azure Operations, Azure VM, Operations">
+<meta name="description" content="A deeper dive into the Run Command feature and showing examples on how to utilize it in automation">
+<meta name="author" content="Erlend Rushfeldt">
+<link rel="canonical" href="https://www.errush.org/blogposts/run-command/">
+<link crossorigin="anonymous" href="/assets/css/stylesheet.a1128323f6c408230533da3493f34d5f005d1034de5611771d0b0dfca3c76e20.css" integrity="sha256-oRKDI/bECCMFM9o0k/NNXwBdEDTeVhF3HQsN/KPHbiA=" rel="preload stylesheet" as="style">
+<link rel="icon" href="https://www.errush.org/favicon.ico">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="apple-touch-icon" href="https://www.errush.org/apple-touch-icon.png">
+<link rel="mask-icon" href="https://www.errush.org/safari-pinned-tab.svg">
+<meta name="theme-color" content="#2e2e33">
+<meta name="msapplication-TileColor" content="#2e2e33">
+<link rel="alternate" hreflang="en" href="https://www.errush.org/blogposts/run-command/">
+<noscript>
+    <style>
+        #theme-toggle,
+        .top-link {
+            display: none;
+        }
+
+    </style>
+    <style>
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --theme: rgb(29, 30, 32);
+                --entry: rgb(46, 46, 51);
+                --primary: rgb(218, 218, 219);
+                --secondary: rgb(155, 156, 157);
+                --tertiary: rgb(65, 66, 68);
+                --content: rgb(196, 196, 197);
+                --code-block-bg: rgb(46, 46, 51);
+                --code-bg: rgb(55, 56, 62);
+                --border: rgb(51, 51, 51);
+                color-scheme: dark;
+            }
+
+            .list {
+                background: var(--theme);
+            }
+
+            .toc {
+                background: var(--entry);
+            }
+        }
+
+    </style>
+</noscript>
+<script>
+    if (localStorage.getItem("pref-theme") === "dark") {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else if (localStorage.getItem("pref-theme") === "light") {
+       document.querySelector("html").dataset.theme = 'light';
+    } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.querySelector("html").dataset.theme = 'dark';
+    } else {
+        document.querySelector("html").dataset.theme = 'light';
+    }
+
+</script>
+<meta property="og:url" content="https://www.errush.org/blogposts/run-command/">
   <meta property="og:site_name" content="Erlend Rushfeldt - Blog">
   <meta property="og:title" content="Use Run Command to run scripts on your VM">
   <meta property="og:description" content="A deeper dive into the Run Command feature and showing examples on how to utilize it in automation">
-  <meta property="og:locale" content="en_us">
+  <meta property="og:locale" content="en_US">
   <meta property="og:type" content="article">
     <meta property="article:section" content="blogposts">
     <meta property="article:published_time" content="2022-02-02T20:25:52+01:00">
@@ -20,168 +79,224 @@
     <meta property="article:tag" content="Azure VM">
     <meta property="article:tag" content="Operations">
 
-		
-  <meta itemprop="name" content="Use Run Command to run scripts on your VM">
-  <meta itemprop="description" content="A deeper dive into the Run Command feature and showing examples on how to utilize it in automation">
-  <meta itemprop="datePublished" content="2022-02-02T20:25:52+01:00">
-  <meta itemprop="dateModified" content="2022-02-02T20:25:52+01:00">
-  <meta itemprop="wordCount" content="1012">
-  <meta itemprop="keywords" content="Azure Compute,Azure Operations,Azure VM,Operations">
-		
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Use Run Command to run scripts on your VM">
   <meta name="twitter:description" content="A deeper dive into the Run Command feature and showing examples on how to utilize it in automation">
+      <meta name="twitter:site" content="@ErlendRushfeldt">
 
-	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-	<link rel="dns-prefetch" href="//fonts.googleapis.com">
-	<link rel="dns-prefetch" href="//fonts.gstatic.com">
-	<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,700">
 
-	<link rel="stylesheet" href="/css/style.css">
-	
-
-	<link rel="shortcut icon" href="/favicon.ico">
-		
-		
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position":  1 ,
+      "name": "Blogposts",
+      "item": "https://www.errush.org/blogposts/"
+    }, 
+    {
+      "@type": "ListItem",
+      "position":  2 ,
+      "name": "Use Run Command to run scripts on your VM",
+      "item": "https://www.errush.org/blogposts/run-command/"
+    }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Use Run Command to run scripts on your VM",
+  "name": "Use Run Command to run scripts on your VM",
+  "description": "A deeper dive into the Run Command feature and showing examples on how to utilize it in automation",
+  "keywords": [
+    "Azure Compute", "Azure Operations", "Azure VM", "Operations"
+  ],
+  "articleBody": "I started my previous blog by introducing Azure Run Command as a feature to run Powershell and Bash scripts on VMs straight from the Azure Portal. In this blog I’m gonna dive deeper into the feature and show a real life example of how to use it.\nThe two versions of Run Command Something I didn’t mention in my last blog is that there are actually two different versions of Run Command. They are action Run Command and Managed Run Command. Action Run Command is the most known version. This is also the feature that you have in the menu for VMs in Azure:\nAction Run Command Let’s explore what action Run Command actually is so we can compare the two features better! To put it simply, action Run Command is just a API call. When you start a Run Command script the portal sends a POST request to this API:\nhttps://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/runCommand?api-version=2021-07-01 And here’s an example of what the body of the request looks like:\n{ \"commandId\": \"RunPowerShellScript\" \"script\": \"Your script here\" } But how does that help us? Well, now that we know that it’ a API call we could automate it. For example, let’s say that we have a VM that’s a webserver and we have a URL test in Azure Monitor that checks the website that the VM hosts. The URL test checks for timeouts and will trigger an alert if the respond time goes over a configured limit. The alert then triggers a Logic App that will send a POST request to the API with a Powershell script in the request body. The script will restart the IIS service on the VM in hope that it will solve the problem.\nMaybe I’ll write a blogpost about that solution one day, but for now look at these refrences on how to integrate an Azure monitor alert with Logic Apps and how to send a Resource Graph API call with Logic Apps\nManaged Run Command How about the Managed Run Command then? First I should mention that Managed Run Command is in public preview. You should always be careful to use preview features in production. Preview features do not have any SLAs, they could be dropped instead of released and if they’re released the price for the feature can be higher than it was in preview.\nOn to what it is. Managed Run Command is its own resource type and it removes most of the restrictions that were present for its predesessor. Now that it’s a resource type we can use it for more advanced situations than Action Run Command. Let’s look at a comparisson between the types from the Microsoft Docs:\nFeature Support Action RunCommand Managed RunCommand ARM template No Yes Long running 90 min limit customer specified timeout Execution account System/root Customer specified user Multiple run commands No Multiple in parallel or sequenced Large output Limited to 4K Uploaded to append blob Progress tracking No Yes Async execution Goal state/provisioning waits for script to complete Customer specified async flag if provisioning waits for the script Virtual machine scale set support No Yes SAS generation No blob support Automated, CRP generates SAS for customer blobs and manages them Gallery (custom commands) Only built-in commandslds Customer can publish scripts and share them As you can see, there are a lot of upgrades from Action Run Command to the new Managed Run Command. Because of these upgrades we can use this feature for other purposes. Some of these purposes might be running script during the creation of a VM, long running reporting script or creating scripts for sharing and reuse.\nCreate a Managed Run Command script with Bicep Since Managed Run Command is a resource type and as of February of 2022 there doesn’t seem to be a way to deploy Managed Run Command from the Azure Portal, I’m going to show you how to deploy it through a Bicep template. I used code to deploy this code!\nThe script that I’m deploying does not matter as im just gonna show you how to deploy it with Bicep. So I’m just gonna fill in some filler script. For a full reference on which properties are available with the Run Command API check this link.\nresource runcommand 'Microsoft.Compute/virtualMachines/runCommands@2021-07-01' = { name: 'HelloWorld' location: resourceGroup().location parent: VM1 properties: { source: { commandId: 'HelloWorld' script: 'Write-host \"Hello World\"' } } } What I start with is declaring a resource and using the Run Commands API. The Run Command resource is a child resource under the virtual machine resource. Meaning that I need a parent resource. For the example I’ll call that parent for VM1. The part that is more interesting is the source property. Here I need to specify what the script is. I have used a simple Hello World command as an example, but it is also possible to use “SciptUri” instead. That means that you can have a script made already and stored in a storage account and then reference where the script is stored. Much simpler than writing the script into the Bicep file.\nTip If you want to use the Bicep file as a reusable template use paramters for commandId and scriptUri so you can define what script you wanna run and where it’s located.\nYou can use the Bicep code in your VM deployment template for doing post deployment configuration or by by referencing an existing VM in the Bicep file. Like this:\nresource VM1 'Microsoft.Compute/virtualMachines@2021-07-01' existing = { name: 'VM1' } Summary In this blogpost I have described the two different versions of the Run Command feature and compared them. The two examples of how to use the features have given an insight into other options to use them other than just runnning a command through the portal. Writing this blog and diving deeper into the technical side of the feature has been exiting and it is just why I started this blog. I’m sure that this won’t be the last time that I write about this feature as I continue to play with it on my own.\n",
+  "wordCount" : "1012",
+  "inLanguage": "en",
+  "datePublished": "2022-02-02T20:25:52+01:00",
+  "dateModified": "2022-02-02T20:25:52+01:00",
+  "author":{
+    "@type": "Person",
+    "name": "Erlend Rushfeldt"
+  },
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://www.errush.org/blogposts/run-command/"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "Erlend Rushfeldt - Blog",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://www.errush.org/favicon.ico"
+    }
+  }
+}
+</script>
 </head>
-<body class="body">
-	<div class="container container--outer">
-		<header class="header">
-	<div class="container header__container">
-		
-	<div class="logo">
-		<a class="logo__link" href="/" title="Erlend Rushfeldt - Blog" rel="home">
-			<div class="logo__item logo__text">
-					<div class="logo__title">Erlend Rushfeldt - Blog</div>
-					
-				</div>
-		</a>
-	</div>
-		
-<nav class="menu">
-	<button class="menu__btn" aria-haspopup="true" aria-expanded="false" tabindex="0">
-		<span class="menu__btn-title" tabindex="-1">Menu</span>
-	</button>
-	<ul class="menu__list">
-		<li class="menu__item">
-			<a class="menu__link" href="/about/">
-				
-				<span class="menu__text">About me</span>
-				
-			</a>
-		</li>
-		<li class="menu__item">
-			<a class="menu__link" href="/speaking/">
-				
-				<span class="menu__text">Public Speaking</span>
-				
-			</a>
-		</li>
-	</ul>
-</nav>
-
-	</div>
+<body id="top">
+    <header class="header">
+    <nav class="header-nav" aria-label="Main navigation">
+        <div class="logo">
+            <a href="https://www.errush.org/" accesskey="h" title="Erlend Rushfeldt - Blog (Alt + H)">Erlend Rushfeldt - Blog</a>
+            <div class="logo-switches">
+                <button id="theme-toggle" class="theme-toggle" accesskey="t" title="(Alt + T)" aria-label="Toggle theme">
+                    <svg class="moon" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                    </svg>
+                    <svg class="sun" xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24"
+                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="5"></circle>
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <ul id="menu" class="menu">
+            <li>
+                <a href="https://www.errush.org/blogposts/" title="Articles">
+                    <span>Articles</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/tags/" title="Topics">
+                    <span>Topics</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/about/" title="About me">
+                    <span>About me</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/speaking/" title="Public Speaking">
+                    <span>Public Speaking</span>
+                </a>
+            </li>
+            <li>
+                <a href="https://www.errush.org/search/" title="Search (Alt &#43; /)" accesskey=/>
+                    <span>Search</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
 </header>
-		<div class="wrapper flex">
-			<div class="primary">
-			
-<main class="main" role="main">
-	<article class="post">
-		<header class="post__header">
-			<h1 class="post__title">Use Run Command to run scripts on your VM</h1>
-			<p class="post__lead">Manage your VM by running PowerShell script straight from the Azure Portal.</p>
-			<div class="post__meta meta">
-<div class="meta__item-datetime meta__item">
-	<svg class="meta__icon icon icon-time" width="16" height="14" viewBox="0 0 30 28"><path d="M15 0a14 14 0 1 1 0 28 1 1 0 0 1 0-28m0 3a3 3 0 1 0 0 22 3 3 0 0 0 0-22m1 4h-2v8.4l6.8 4.4L22 18l-6-3.8z"/></svg><time class="meta__text" datetime="2022-02-02T20:25:52&#43;01:00">02-02-2022</time></div><div class="meta__item-categories meta__item"><svg class="meta__icon icon icon-category" width="16" height="16" viewBox="0 0 16 16"><path d="m7 2 1 2h8v11H0V2z"/></svg><span class="meta__text"><a class="meta__link" href="/categories/azure/" rel="category">Azure</a>
-	</span>
-</div></div>
-		</header>
-		
-	<figure class="post__thumbnail thumbnail">
-		
-		<img class="thumbnail__image" src="/img/runcommand.PNG" alt="Use Run Command to run scripts on your VM">
-		
-	</figure><div class="content post__content clearfix">
-			<p>I started my previous blog by introducing Azure Run Command as a feature to run Powershell and Bash scripts on VMs straight from the Azure Portal. In this blog I&rsquo;m gonna dive deeper into the feature and show a real life example of how to use it.</p>
-<h2 id="the-two-versions-of-run-command">The two versions of Run Command</h2>
+<main class="main">
+
+<article class="post-single">
+  <header class="post-header">
+    
+    <h1 class="post-title entry-hint-parent">
+      Use Run Command to run scripts on your VM
+    </h1>
+    <div class="post-description">
+      Manage your VM by running PowerShell script straight from the Azure Portal.
+    </div>
+    <div class="post-meta">
+
+<span title='2022-02-02T20:25:52+01:00'>02-02-2022</span>&nbsp;·&nbsp;<span>5 min</span>&nbsp;·&nbsp;<span>Erlend Rushfeldt</span>
+
+</div>
+  </header> 
+<figure class="entry-cover">
+            <img loading="eager" src="https://www.errush.org/img/runcommand.PNG" width="840" height="718" alt="">
+        
+</figure>
+  <div class="post-content md-content"><p>I started my previous blog by introducing Azure Run Command as a feature to run Powershell and Bash scripts on VMs straight from the Azure Portal. In this blog I&rsquo;m gonna dive deeper into the feature and show a real life example of how to use it.</p>
+<h2 id="the-two-versions-of-run-command">The two versions of Run Command<a hidden class="anchor" aria-hidden="true" href="#the-two-versions-of-run-command">#</a></h2>
 <p>Something I didn&rsquo;t mention in my last blog is that there are actually two different versions of Run Command. They are action Run Command and Managed Run Command. Action Run Command is the most known version. This is also the feature that you have in the menu for VMs in Azure:</p>
-<p><img src="/img/Azure-run-command.PNG" alt="Run command feature"></p>
-<h2 id="action-run-command">Action Run Command</h2>
+<p><img alt="Run command feature" height="692" loading="lazy" src="/img/Azure-run-command.PNG" width="1899"></p>
+<h2 id="action-run-command">Action Run Command<a hidden class="anchor" aria-hidden="true" href="#action-run-command">#</a></h2>
 <p>Let&rsquo;s explore what action Run Command actually is so we can compare the two features better! To put it simply, action Run Command is just a API call. When you start a Run Command script the portal sends a POST request to this API:</p>
 <pre tabindex="0"><code>https://management.azure.com/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Compute/virtualMachines/{vmName}/runCommand?api-version=2021-07-01
 </code></pre><p>And here&rsquo;s an example of what the body of the request looks like:</p>
-<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
+<div class="highlight"><pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"><code class="language-json" data-lang="json"><span style="display:flex;"><span>{
 </span></span><span style="display:flex;"><span><span style="color:#f92672">&#34;commandId&#34;</span>: <span style="color:#e6db74">&#34;RunPowerShellScript&#34;</span>
 </span></span><span style="display:flex;"><span><span style="color:#e6db74">&#34;script&#34;</span>: <span style="color:#e6db74">&#34;Your script here&#34;</span>
 </span></span><span style="display:flex;"><span>}
 </span></span></code></pre></div><p>But how does that help us? Well, now that we know that it&rsquo; a API call we could automate it. For example, let&rsquo;s say that we have a VM that&rsquo;s a webserver and we have a URL test in Azure Monitor that checks the website that the VM hosts. The URL test checks for timeouts and will trigger an alert if the respond time goes over a configured limit. The alert then triggers a Logic App that will send a POST request to the API with a Powershell script in the request body. The script will restart the IIS service on the VM in hope that it will solve the problem.</p>
 <p>Maybe I&rsquo;ll write a blogpost about that solution one day, but for now look at these refrences on <a href="https://docs.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-common-schema-integrations">how to integrate an Azure monitor alert with Logic Apps</a> and <a href="https://techcommunity.microsoft.com/t5/core-infrastructure-and-security/azure-rest-api-through-logic-app/ba-p/2193956">how to send a Resource Graph API call with Logic Apps</a></p>
-<h2 id="managed-run-command">Managed Run Command</h2>
+<h2 id="managed-run-command">Managed Run Command<a hidden class="anchor" aria-hidden="true" href="#managed-run-command">#</a></h2>
 <p>How about the Managed Run Command then? First I should mention that Managed Run Command is in public preview. You should always be careful to use preview features in production. Preview features do not have any SLAs, they could be dropped instead of released and if they&rsquo;re released the price for the feature can be higher than it was in preview.</p>
 <p>On to what it is. Managed Run Command is its own resource type and it removes most of the restrictions that were present for its predesessor. Now that it&rsquo;s a resource type we can use it for more advanced situations than Action Run Command. Let&rsquo;s look at a comparisson between the types from the <a href="https://docs.microsoft.com/nb-no/azure/virtual-machines/run-command-overview#compare-feature-support">Microsoft Docs</a>:</p>
 <table>
-  <thead>
-      <tr>
-          <th>Feature Support</th>
-          <th>Action RunCommand</th>
-          <th>Managed RunCommand</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>ARM template</td>
-          <td>No</td>
-          <td>Yes</td>
-      </tr>
-      <tr>
-          <td>Long running</td>
-          <td>90 min limit</td>
-          <td>customer specified timeout</td>
-      </tr>
-      <tr>
-          <td>Execution account</td>
-          <td>System/root</td>
-          <td>Customer specified user</td>
-      </tr>
-      <tr>
-          <td>Multiple run commands</td>
-          <td>No</td>
-          <td>Multiple in parallel or sequenced</td>
-      </tr>
-      <tr>
-          <td>Large output</td>
-          <td>Limited to 4K</td>
-          <td>Uploaded to append blob</td>
-      </tr>
-      <tr>
-          <td>Progress tracking</td>
-          <td>No</td>
-          <td>Yes</td>
-      </tr>
-      <tr>
-          <td>Async execution</td>
-          <td>Goal state/provisioning waits for script to complete</td>
-          <td>Customer specified async flag if provisioning waits for the script</td>
-      </tr>
-      <tr>
-          <td>Virtual machine scale set support</td>
-          <td>No</td>
-          <td>Yes</td>
-      </tr>
-      <tr>
-          <td>SAS generation</td>
-          <td>No blob support</td>
-          <td>Automated, CRP generates SAS for customer blobs and manages them</td>
-      </tr>
-      <tr>
-          <td>Gallery (custom commands)</td>
-          <td>Only built-in commandslds</td>
-          <td>Customer can publish scripts and share them</td>
-      </tr>
-  </tbody>
+	<thead>
+			<tr>
+					<th>Feature Support</th>
+					<th>Action RunCommand</th>
+					<th>Managed RunCommand</th>
+			</tr>
+	</thead>
+	<tbody>
+			<tr>
+					<td>ARM template</td>
+					<td>No</td>
+					<td>Yes</td>
+			</tr>
+			<tr>
+					<td>Long running</td>
+					<td>90 min limit</td>
+					<td>customer specified timeout</td>
+			</tr>
+			<tr>
+					<td>Execution account</td>
+					<td>System/root</td>
+					<td>Customer specified user</td>
+			</tr>
+			<tr>
+					<td>Multiple run commands</td>
+					<td>No</td>
+					<td>Multiple in parallel or sequenced</td>
+			</tr>
+			<tr>
+					<td>Large output</td>
+					<td>Limited to 4K</td>
+					<td>Uploaded to append blob</td>
+			</tr>
+			<tr>
+					<td>Progress tracking</td>
+					<td>No</td>
+					<td>Yes</td>
+			</tr>
+			<tr>
+					<td>Async execution</td>
+					<td>Goal state/provisioning waits for script to complete</td>
+					<td>Customer specified async flag if provisioning waits for the script</td>
+			</tr>
+			<tr>
+					<td>Virtual machine scale set support</td>
+					<td>No</td>
+					<td>Yes</td>
+			</tr>
+			<tr>
+					<td>SAS generation</td>
+					<td>No blob support</td>
+					<td>Automated, CRP generates SAS for customer blobs and manages them</td>
+			</tr>
+			<tr>
+					<td>Gallery (custom commands)</td>
+					<td>Only built-in commandslds</td>
+					<td>Customer can publish scripts and share them</td>
+			</tr>
+	</tbody>
 </table>
 <p>As you can see, there are a lot of upgrades from Action Run Command to the new Managed Run Command. Because of these upgrades we can use this feature for other purposes. Some of these purposes might be running script during the creation of a VM, long running reporting script or creating scripts for sharing and reuse.</p>
-<h2 id="create-a-managed-run-command-script-with-bicep">Create a Managed Run Command script with Bicep</h2>
+<h2 id="create-a-managed-run-command-script-with-bicep">Create a Managed Run Command script with Bicep<a hidden class="anchor" aria-hidden="true" href="#create-a-managed-run-command-script-with-bicep">#</a></h2>
 <p>Since Managed Run Command is a resource type and as of February of 2022 there doesn&rsquo;t seem to be a way to deploy Managed Run Command from the Azure Portal, I&rsquo;m going to show you how to deploy it through a Bicep template. I used code to deploy this code!</p>
 <p>The script that I&rsquo;m deploying does not matter as im just gonna show you how to deploy it with Bicep. So I&rsquo;m just gonna fill in some filler script. For a full reference on which properties are available with the Run Command API check <a href="https://docs.microsoft.com/en-us/azure/templates/microsoft.compute/virtualmachines/runcommands?tabs=bicep">this link.</a></p>
 <pre tabindex="0"><code>resource runcommand &#39;Microsoft.Compute/virtualMachines/runCommands@2021-07-01&#39; = {
@@ -201,121 +316,121 @@
 <pre tabindex="0"><code>resource VM1 &#39;Microsoft.Compute/virtualMachines@2021-07-01&#39; existing = {
   name: &#39;VM1&#39;
 }
-</code></pre><h2 id="summary">Summary</h2>
+</code></pre><h2 id="summary">Summary<a hidden class="anchor" aria-hidden="true" href="#summary">#</a></h2>
 <p>In this blogpost I have described the two different versions of the Run Command feature and compared them. The two examples of how to use the features have given an insight into other options to use them other than just runnning a command through the portal. Writing this blog and diving deeper into the technical side of the feature has been exiting and it is just why I started this blog. I&rsquo;m sure that this won&rsquo;t be the last time that I write about this feature as I continue to play with it on my own.</p>
 
-		</div>
-		<footer class="post__footer">
-			
-<div class="post__tags tags clearfix">
-	<svg class="tags__badge icon icon-tag" width="16" height="16" viewBox="0 0 32 32"><path d="M4 0h8s2 0 4 2l15 15s2 2 0 4L21 31s-2 2-4 0L2 16s-2-2-2-4V3s0-3 4-3m3 10a3 3 0 0 0 0-6 3 3 0 0 0 0 6"/></svg>
-	<ul class="tags__list">
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/azure-compute/" rel="tag">Azure Compute</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/azure-operations/" rel="tag">Azure Operations</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/azure-vm/" rel="tag">Azure VM</a>
-		</li>
-		<li class="tags__item">
-			<a class="tags__link btn" href="/tags/operations/" rel="tag">Operations</a>
-		</li>
-	</ul>
-</div>
-		</footer>
-	</article>
-</main>
 
+  </div>
 
+  <footer class="post-footer">
+    <ul class="post-tags">
+      <li><a href="https://www.errush.org/tags/azure-compute/">Azure Compute</a></li>
+      <li><a href="https://www.errush.org/tags/azure-operations/">Azure Operations</a></li>
+      <li><a href="https://www.errush.org/tags/azure-vm/">Azure VM</a></li>
+      <li><a href="https://www.errush.org/tags/operations/">Operations</a></li>
+    </ul>
+  </footer>
+</article>
+    </main>
+    
+<footer class="footer">
+        <span>&copy; 2026 <a href="https://www.errush.org/">Erlend Rushfeldt - Blog</a></span> · 
 
+    
 
-			</div>
-			<aside class="sidebar">
-<div class="widget-recent widget">
-	<h4 class="widget__title">Recent Posts</h4>
-	<div class="widget__content">
-		<ul class="widget__list">
-			<li class="widget__item"><a class="widget__link" href="/blogposts/new-asp-v4-ga/">New App Service Plan v4 SKUs go GA</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/cost-optimizing-azure-monitor/">Cost Optimizing Azure Monitor</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/log-analytics-agent-deprecation/">Log Analytics Agent deprecation - Prepare for the end</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/santas-magic-cost-management-automation/">Santa´s Magic Cost Management Automation</a></li>
-			<li class="widget__item"><a class="widget__link" href="/blogposts/azurebacktoschool23/">Automate common cost optimizations</a></li>
-		</ul>
-	</div>
-</div>
-<div class="widget-taglist widget">
-	<h4 class="widget__title">Tags</h4>
-	<div class="widget__content">
-		<a class="widget-taglist__link widget__link btn" href="/tags/app-services/" title="App Services">App Services</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/automation/" title="Automation">Automation</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-ad-connect/" title="Azure AD Connect">Azure AD Connect</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-automation/" title="Azure Automation">Azure Automation</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-compute/" title="Azure Compute">Azure Compute</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-firewall/" title="Azure Firewall">Azure Firewall</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-monitor/" title="Azure Monitor">Azure Monitor</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-operations/" title="Azure Operations">Azure Operations</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-paas/" title="Azure PaaS">Azure PaaS</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-policy/" title="Azure Policy">Azure Policy</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-resource-graph/" title="Azure Resource Graph">Azure Resource Graph</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-spring-clean/" title="Azure Spring Clean">Azure Spring Clean</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-sql/" title="Azure SQL">Azure SQL</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/azure-vm/" title="Azure VM">Azure VM</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/bicep/" title="Bicep">Bicep</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/compute/" title="Compute">Compute</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/cost-management/" title="Cost Management">Cost Management</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/cost-optimization/" title="Cost Optimization">Cost Optimization</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/festive-tech-calendar/" title="Festive Tech Calendar">Festive Tech Calendar</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/governance/" title="Governance">Governance</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/iac/" title="IaC">IaC</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/kql/" title="KQL">KQL</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/news/" title="News">News</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/operations/" title="Operations">Operations</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/powershell/" title="PowerShell">PowerShell</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/public-speaking/" title="Public Speaking">Public Speaking</a>
-		<a class="widget-taglist__link widget__link btn" href="/tags/security/" title="Security">Security</a>
-	</div>
-</div>
-<div class="widget-social widget">
-	<h4 class="widget-social__title widget__title">Social</h4>
-	<div class="widget-social__content widget__content">
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="Twitter" rel="noopener noreferrer" href="https://twitter.com/@ErlendRushfeldt" target="_blank">
-				<svg class="widget-social__link-icon icon icon-twitter" width="24" height="24" viewBox="0 0 384 312"><path d="m384 36.9c-14.1 6.3-29.3 10.5-45.2 12.4 16.3-9.7 28.8-25.2 34.6-43.6-15.2 9-32.1 15.6-50 19.1-14.4-15.2-34.9-24.8-57.5-24.8-43.5 0-78.8 35.3-78.8 78.8 0 6.2.7 12.2 2 17.9-65.5-3.3-123.5-34.6-162.4-82.3-6.7 11.6-10.6 25.2-10.6 39.6 0 27.3 13.9 51.4 35 65.6-12.9-.4-25.1-4-35.7-9.9v1c0 38.2 27.2 70 63.2 77.2-6.6 1.8-13.6 2.8-20.8 2.8-5.1 0-10-.5-14.8-1.4 10 31.3 39.1 54.1 73.6 54.7-27 21.1-60.9 33.7-97.8 33.7-6.4 0-12.6-.4-18.8-1.1 34.9 22.4 76.3 35.4 120.8 35.4 144.9 0 224.1-120 224.1-224.1 0-3.4-.1-6.8-.2-10.2 15.4-11.1 28.7-25 39.3-40.8z"/></svg>
-				<span>Twitter</span>
-			</a>
-		</div>
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="LinkedIn" rel="noopener noreferrer" href="https://linkedin.com/in/erlend-rushfeldt-b0a92a159" target="_blank">
-				<svg class="widget-social__link-icon icon icon-linkedin" width="24" height="24" viewBox="0 0 352 352"><path d="M0,40v272c0,21.9,18.1,40,40,40h272c21.9,0,40-18.1,40-40V40c0-21.9-18.1-40-40-40H40C18.1,0,0,18.1,0,40z M312,32 c4.6,0,8,3.4,8,8v272c0,4.6-3.4,8-8,8H40c-4.6,0-8-3.4-8-8V40c0-4.6,3.4-8,8-8H312z M59.5,87c0,15.2,12.3,27.5,27.5,27.5 c15.2,0,27.5-12.3,27.5-27.5c0-15.2-12.3-27.5-27.5-27.5C71.8,59.5,59.5,71.8,59.5,87z M187,157h-1v-21h-45v152h47v-75 c0-19.8,3.9-39,28.5-39c24.2,0,24.5,22.4,24.5,40v74h47v-83.5c0-40.9-8.7-72-56.5-72C208.5,132.5,193.3,145.1,187,157z M64,288h47.5 V136H64V288z"/></svg>
-				<span>LinkedIn</span>
-			</a>
-		</div>
-		<div class="widget-social__item widget__item">
-			<a class="widget-social__link widget__link btn" title="GitHub" rel="noopener noreferrer" href="https://github.com/Fr3xzy" target="_blank">
-				<svg class="widget-social__link-icon icon icon-github" width="24" height="24" viewBox="0 0 384 374"><path d="m192 0c-106.1 0-192 85.8-192 191.7 0 84.7 55 156.6 131.3 181.9 9.6 1.8 13.1-4.2 13.1-9.2 0-4.6-.2-16.6-.3-32.6-53.4 11.6-64.7-25.7-64.7-25.7-8.7-22.1-21.3-28-21.3-28-17.4-11.9 1.3-11.6 1.3-11.6 19.3 1.4 29.4 19.8 29.4 19.8 17.1 29.3 44.9 20.8 55.9 15.9 1.7-12.4 6.7-20.8 12.2-25.6-42.6-4.8-87.5-21.3-87.5-94.8 0-20.9 7.5-38 19.8-51.4-2-4.9-8.6-24.3 1.9-50.7 0 0 16.1-5.2 52.8 19.7 15.3-4.2 31.7-6.4 48.1-6.5 16.3.1 32.7 2.2 48.1 6.5 36.7-24.8 52.8-19.7 52.8-19.7 10.5 26.4 3.9 45.9 1.9 50.7 12.3 13.4 19.7 30.5 19.7 51.4 0 73.7-44.9 89.9-87.7 94.6 6.9 5.9 13 17.6 13 35.5 0 25.6-.2 46.3-.2 52.6 0 5.1 3.5 11.1 13.2 9.2 76.2-25.5 131.2-97.3 131.2-182 0-105.9-86-191.7-192-191.7z"/></svg>
-				<span>GitHub</span>
-			</a>
-		</div>
-
-		
-	</div>
-</div>
-</aside>
-		</div>
-		<footer class="footer">
-	<div class="container footer__container flex">
-		
-		<div class="footer__copyright">
-			&copy; 2025 Erlend Rushfeldt - Blog.
-			<span class="footer__copyright-credits">Generated with <a href="https://gohugo.io/" rel="nofollow noopener" target="_blank">Hugo</a> and <a href="https://github.com/Vimux/Mainroad/" rel="nofollow noopener" target="_blank">Mainroad</a> theme.</span>
-		</div>
-	</div>
+    <span>
+        Powered by
+        <a href="https://gohugo.io/?utm_source=papermod" rel="noopener" target="_blank">Hugo</a> &
+        <a href="https://github.com/adityatelange/hugo-PaperMod/" rel="noopener" target="_blank">PaperMod</a>
+    </span>
 </footer>
-	</div>
-<script async defer src="/js/menu.js"></script>
+<nav aria-label="Page actions">
+<a href="#top" id="top-link" class="top-link hidden" aria-label="go to top" title="Go to Top (Alt + G)" accesskey="g">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round" class="feather feather-chevrons-up">
+        <polyline points="17 11 12 6 7 11"></polyline>
+        <polyline points="17 18 12 13 7 18"></polyline>
+    </svg>
+</a>
+</nav>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.6/MathJax.js?config=TeX-AMS-MML_HTMLorMML" async></script>
+<script>
+    let menu = document.getElementById('menu');
+    if (menu) {
+        
+        const scrollPosition = localStorage.getItem("menu-scroll-position");
+        if (scrollPosition) {
+            menu.scrollLeft = parseInt(scrollPosition, 10);
+        }
+
+        
+        let menuScrollTimeout;
+        menu.addEventListener("scroll", function () {
+            clearTimeout(menuScrollTimeout);
+            menuScrollTimeout = setTimeout(function () {
+                localStorage.setItem("menu-scroll-position", menu.scrollLeft);
+            }, 150);
+        }, { passive: true });
+    }
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener("click", function (e) {
+            e.preventDefault();
+            var id = this.getAttribute("href").substr(1);
+            const target = document.querySelector(`[id='${decodeURIComponent(id)}']`);
+            if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                target.scrollIntoView({
+                    behavior: "smooth"
+                });
+            } else {
+                target.scrollIntoView();
+            }
+            
+            
+            if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
+                target.setAttribute("tabindex", "-1");
+            }
+            target.focus({ preventScroll: true });
+            if (id === "top") {
+                history.replaceState(null, null, " ");
+            } else {
+                history.pushState(null, null, `#${id}`);
+            }
+        });
+    });
+
+</script>
+<script>
+    var toplink = document.getElementById("top-link");
+    var scrollTicking = false;
+    
+    window.addEventListener("scroll", function () {
+        if (scrollTicking) {
+            return;
+        }
+        scrollTicking = true;
+        requestAnimationFrame(function () {
+            const scrollThreshold = window.innerHeight;
+            const shown = document.body.scrollTop > scrollThreshold || document.documentElement.scrollTop > scrollThreshold;
+            toplink.classList.toggle("hidden", !shown);
+            scrollTicking = false;
+        });
+    }, { passive: true });
+
+</script>
+<script>
+    document.getElementById("theme-toggle").addEventListener("click", () => {
+        const html = document.querySelector("html");
+        if (html.dataset.theme === "dark") {
+            html.dataset.theme = 'light';
+            localStorage.setItem("pref-theme", 'light');
+        } else {
+            html.dataset.theme = 'dark';
+            localStorage.setItem("pref-theme", 'dark');
+        }
+    })
+
+</script>
 </body>
+
 </html>

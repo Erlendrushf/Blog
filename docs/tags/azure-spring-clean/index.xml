@@ -1,33 +1,33 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
   <channel>
     <title>Azure Spring Clean on Erlend Rushfeldt - Blog</title>
-    <link>/tags/azure-spring-clean/</link>
+    <link>https://www.errush.org/tags/azure-spring-clean/</link>
     <description>Recent content in Azure Spring Clean on Erlend Rushfeldt - Blog</description>
     <generator>Hugo</generator>
-    <language>en-us</language>
+    <language>en-US</language>
     <lastBuildDate>Mon, 03 Mar 2025 10:30:21 +0100</lastBuildDate>
-    <atom:link href="/tags/azure-spring-clean/index.xml" rel="self" type="application/rss+xml" />
+    <atom:link href="https://www.errush.org/tags/azure-spring-clean/index.xml" rel="self" type="application/rss+xml" />
     <item>
       <title>Cost Optimizing Azure Monitor</title>
-      <link>/blogposts/cost-optimizing-azure-monitor/</link>
+      <link>https://www.errush.org/blogposts/cost-optimizing-azure-monitor/</link>
       <pubDate>Mon, 03 Mar 2025 10:30:21 +0100</pubDate>
-      <guid>/blogposts/cost-optimizing-azure-monitor/</guid>
-      <description>&lt;p&gt;Insight into your platform can be of huge benefit to both operations, developers and the security team, but logging to much can result in high costs. How can you optimize logging and monitoring to pay for only what you need. There are several ways to save on logging and some patterns and anti-patterns to be aware of to not overspend on logging. Let&amp;rsquo;s look at that now.&lt;/p&gt;&#xA;&lt;p&gt;Before we start, I would like to thank Thomas Thornton and Joe Carlyle who are once again hosting the Azure Spring Clean! And don&amp;rsquo;t forget to check out the other amazing contributions to the community event over at the &lt;a href=&#34;https://azurespringclean.com/&#34;&gt;Azure Spring clean website.&lt;/a&gt;&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/cost-optimizing-azure-monitor/</guid>
+      <description>Explore ways to manage Azure Monitor and Log Analytics costs, including workspace design and log ingestion.</description>
     </item>
     <item>
       <title>Log Analytics Agent deprecation - Prepare for the end</title>
-      <link>/blogposts/log-analytics-agent-deprecation/</link>
+      <link>https://www.errush.org/blogposts/log-analytics-agent-deprecation/</link>
       <pubDate>Wed, 06 Mar 2024 18:27:58 +0100</pubDate>
-      <guid>/blogposts/log-analytics-agent-deprecation/</guid>
-      <description>&lt;p&gt;On the 31st of August 2024, Microsoft will deprecate the Log Analytics VM Agent. This change has been announced years ago, but still many are not prepared. How can you assess your environment and migrate to the Azure Monitor Agent before the agent will stop working. In this 2 part blog service, we will look at how you can find and migrate away from the Log Analytics Agent before the VM extension gets deprecated. In part 1 we will start by finding the affected VMs we will need to migrate.&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/log-analytics-agent-deprecation/</guid>
+      <description>On the 31st of August 2024, Microsoft will deprecate the Log Analytics VM Agent. This change has been announced years ago, but still many are not prepared. How can you assess your environment and migrate to the Azure Monitor Agent before the agent will stop working. Start cleaning up your environment now and you can relax all summer without stressing about your monitoring!</description>
     </item>
     <item>
       <title>Reduce your Azure cost by finding unused resources</title>
-      <link>/blogposts/finding-orphaned-resources/</link>
+      <link>https://www.errush.org/blogposts/finding-orphaned-resources/</link>
       <pubDate>Wed, 15 Mar 2023 10:00:00 +0100</pubDate>
-      <guid>/blogposts/finding-orphaned-resources/</guid>
-      <description>&lt;p&gt;In Microsoft&amp;rsquo;s Well-Architected Framework there is a pillar for Cost Optimization. Some of the principals for optimizing cost are to continuously look for and clean up orphaned resources like disks and public IPs. In this blog I will show you some KQL queries that will help you find these resources and considerations you should take before cleaning them up. You can then use these queries in an Azure Workbook or dashboard to continuously review your environment. Before I start, I would like to thank &lt;a href=&#34;https://twitter.com/tamstar1234&#34;&gt;Thomas Thornton&lt;/a&gt; and &lt;a href=&#34;https://twitter.com/wedoAzure&#34;&gt;Joe Carlyle&lt;/a&gt; for organizing the &lt;a href=&#34;https://www.azurespringclean.com/&#34;&gt;Azure Spring Clean&lt;/a&gt;. Please go check out the awesome content that other people in the community have created for the event!&lt;/p&gt;</description>
+      <guid>https://www.errush.org/blogposts/finding-orphaned-resources/</guid>
+      <description>Find unused Azure resources with KQL to identify opportunities to reduce cloud waste.</description>
     </item>
   </channel>
 </rss>
