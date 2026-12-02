@@ -9,7 +9,7 @@ tags:
   - "GitHub Pages"
   - "Portfolio"
 #menu: main # Optional, add page to a menu. Options: main, side, footer
-draft: true
+draft: false
 type: "blog"
 # Theme-Defined params
 thumbnail: "img/portfolio-project-board.png" # Thumbnail image
